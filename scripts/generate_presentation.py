@@ -24,7 +24,7 @@ def create_presentation():
     TEXT_DARK = RGBColor(15, 23, 42)      # #0f172a
     TEXT_MUTED = RGBColor(71, 85, 105)    # #475569
 
-    def add_header(slide, title_text, category_text="AGRIVEDA AI • SOVEREIGN DIGITAL PUBLIC INFRASTRUCTURE", is_dark=False):
+    def add_header(slide, title_text, category_text="AGRINEXUS (AGRIN) • REGENERATIVE AGRICULTURAL INTELLIGENCE DPI", is_dark=False):
         # Category Tracker Pill
         cat_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.45), Inches(11.7), Inches(0.35))
         tf_c = cat_box.text_frame
@@ -87,14 +87,14 @@ def create_presentation():
     tf1 = t_box.text_frame
     tf1.word_wrap = True
     p1 = tf1.paragraphs[0]
-    p1.text = "AgriVeda AI"
+    p1.text = "AgriNexus (AgriN)"
     p1.font.size = Pt(44)
     p1.font.bold = True
     p1.font.color.rgb = WHITE
 
     p1_sub = tf1.add_paragraph()
-    p1_sub.text = "Autonomous Climate-Resilient Agricultural Digital Public Infrastructure (DPI)"
-    p1_sub.font.size = Pt(20)
+    p1_sub.text = "Autonomous Regenerative Agricultural Intelligence & Sovereign Digital Public Infrastructure"
+    p1_sub.font.size = Pt(18)
     p1_sub.font.bold = True
     p1_sub.font.color.rgb = ACCENT_MINT
     p1_sub.space_before = Pt(8)
@@ -144,10 +144,10 @@ def create_presentation():
         add_card(s2, Inches(0.8 + (i * 3.95)), Inches(1.7), Inches(3.8), Inches(5.1), title, content)
 
     # =========================================================================
-    # SLIDE 3: THE AGRIVEDA AI SOLUTION
+    # SLIDE 3: THE AGRINEXUS (AGRIN) SOLUTION
     # =========================================================================
     s3 = prs.slides.add_slide(blank_slide_layout)
-    add_header(s3, "The AgriVeda AI Solution: Full-Stack Sovereign Digital Public Infrastructure")
+    add_header(s3, "The AgriNexus (AgriN) Solution: Sovereign Regenerative Agricultural DPI")
 
     s3_cards = [
         ("🛰️ All-Weather Multi-Modal Spaceborne Intelligence", [
@@ -477,7 +477,7 @@ def create_presentation():
     bg14.fill.fore_color.rgb = DARK_BG
     bg14.line.fill.background()
 
-    add_header(s14, "Why AgriVeda AI Wins: Real-World Agronomic Impact & Moats", is_dark=True)
+    add_header(s14, "Why AgriNexus (AgriN) Wins: Real-World Agronomic Impact & Moats", is_dark=True)
 
     s14_cards = [
         ("💰 Tangible Economic ROI for Smallholders", [
@@ -506,9 +506,11 @@ def create_presentation():
         col = i % 2
         add_card(s14, Inches(0.8 + (col * 5.95)), Inches(1.7 + (row * 2.65)), Inches(5.8), Inches(2.45), title, content, bg_color=DEEP_GREEN, border_color=ACCENT_MINT, title_color=WHITE)
 
-    output_path = os.path.join(os.getcwd(), "AgriVeda_AI_Master_Presentation.pptx")
-    prs.save(output_path)
-    print(f"Presentation generated successfully at: {output_path}")
+    output_path1 = os.path.join(os.getcwd(), "AgriNexus_Regenerative_Intelligence_Master_Presentation.pptx")
+    output_path2 = os.path.join(os.getcwd(), "AgriVeda_AI_Master_Presentation.pptx")
+    prs.save(output_path1)
+    prs.save(output_path2)
+    print(f"Presentations generated successfully:\n  {output_path1}\n  {output_path2}")
 
 if __name__ == "__main__":
     create_presentation()

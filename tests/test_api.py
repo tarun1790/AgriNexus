@@ -206,7 +206,7 @@ async def run_all_tests():
         assert "layers" in arch
         print(f"[PASS] Deep ANN Model Architecture Introspection Passed (Model: {arch['model_name']}, Layers: {len(arch['layers'])})")
 
-    print("\n>>> ALL 23 REAL-TIME FRONTIER DEEP-TECH AGRIVEDA AI TEST SUITES PASSED PERFECTLY! <<<")
+    print("\n>>> ALL 23 REAL-TIME FRONTIER DEEP-TECH AGRINEXUS (AGRIN) TEST SUITES PASSED PERFECTLY! <<<")
 
 if __name__ == "__main__":
     asyncio.run(run_all_tests())

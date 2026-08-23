@@ -187,7 +187,7 @@ class GeminiAutonomousOrchestrator:
         elif any(w in query_lower for w in ["ann", "neural", "deep learning", "pytorch", "pinn", "network", "layer", "weights", "cuda"]):
             reply_text = (
                 f"🧠 **PyTorch CUDA Physics-Informed Artificial Neural Network (PINN-ANN)**\n\n"
-                f"⚙️ **Architecture:** Multi-Layer Residual DenseNet (`AgriVeda-PINN-ResNet-v3`)\n"
+                f"⚙️ **Architecture:** Multi-Layer Residual DenseNet (`AgriNexus-PINN-ResNet-v3`)\n"
                 f"• **Hardware Accelerator:** NVIDIA CUDA GPU (FP32 Tensor Cores)\n"
                 f"• **Inference Latency:** **< 1.8 ms** per 16-feature forward pass\n"
                 f"• **Hybrid Loss Formulation:** L_Total = L_MSE + 0.15 * L_Monteith_Physics\n\n"
@@ -213,7 +213,7 @@ class GeminiAutonomousOrchestrator:
         # INTENT I: Greetings / Assistance / What is this / How to use
         elif any(w in query_lower for w in ["hi", "hello", "hey", "namaste", "vanakkam", "help", "who are you", "what is this", "how to use", "working", "start"]):
             reply_text = (
-                f"👋 **Namaste! I am AgriVeda AI**, your sovereign multi-agent agronomic copilot.\n\n"
+                f"👋 **Namaste! I am AgriNexus (AgriN)**, your sovereign regenerative agronomic copilot.\n\n"
                 f"I am actively listening to real-time ground truth for your **{crop} field at GPS ({lat:.4f}, {lon:.4f})**.\n\n"
                 f"Here is what I can do for you right now:\n"
                 f"1. 🌾 **Mandi Arbitrage:** Find the highest paying APMC yard after road transport expenses.\n"
