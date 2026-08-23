@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriNexus (AgriN) — Regenerative Agricultural Intelligence & Sovereign Digital Public Infrastructure</title>
+    <meta name="description" content="Next-Gen Regenerative Agricultural Intelligence (AgriN): Live GPS, Sentinel-2 & Micro-UAV Drone Thermal Imaging, 3D Canopy Digital Twin, VRA Fertilizer Prescription, Bharat AgData Hub, and BRICS Carbon MRV Ledger.">
+    
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet GIS Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Chart.js CDN for Real-Time Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Design System Styles (White & Emerald Green) -->
+    <link rel="icon" type="image/svg+xml" href="./assets/rice_logo.svg?v=20260816_v4">
+    <link rel="stylesheet" href="./css/styles.css?v=20260816_v4">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Top Navigation Header -->
+        <header class="top-nav" id="top-nav">
+            <div class="nav-brand">
+                <div class="brand-logo" title="AgriNexus (AgriN) Regenerative Agriculture Identity">
+                    <img src="./assets/rice_logo.svg" alt="AgriNexus (AgriN) Logo" width="38" height="38" class="rice-logo-img">
+                </div>
+                <div class="brand-text">
+                    <h1>AgriNexus <span class="version-badge">AgriN</span></h1>
+                    <span class="brand-subtitle">Autonomous Regenerative Agricultural Intelligence & Sovereign Digital Public Infrastructure</span>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <!-- Field Guide & Explainer Modal Button -->
+                <button class="btn-guide-modal" id="btn-guide-modal" title="Open complete guide and understand every system">
+                    <i data-lucide="book-open"></i> <span>Field Guide & Insights</span>
+                </button>
+
+                <!-- Export Dossier Button -->
+                <button class="btn-export-dossier" id="btn-export-dossier" title="Export official printable DPI field dossier">
+                    <i data-lucide="file-text"></i> <span>Export DPI Dossier</span>
+                </button>
+
+                <!-- One-Click Live GPS Geolocation Button -->
+                <button class="btn-gps-locate" id="btn-gps-locate" title="Detect your exact current field coordinates via GPS">
+                    <i data-lucide="navigation"></i> <span>Locate Field (GPS)</span>
+                </button>
+
+                <!-- Regional Preset or Live Switcher -->
+                <div class="control-group">
+                    <label for="farm-selector" class="control-label"><i data-lucide="map-pin"></i> Region:</label>
+                    <select id="farm-selector" class="custom-select">
+                        <option value="realtime_custom_field" selected>📍 Live GPS / Custom Location</option>
+                        <option value="farm_in_cotton_01">🇮🇳 India — Krishna Basin (Cotton, 2.4 Ac)</option>
+                        <option value="farm_in_rice_02">🇮🇳 India — Punjab Alluvial (Rice, 4.0 Ac)</option>
+                        <option value="farm_br_soy_03">🇧🇷 Brazil — Mato Grosso (Soybean, 50 Ac)</option>
+                        <option value="farm_za_maize_04">🇿🇦 South Africa — Free State (Maize, 15 Ac)</option>
+                    </select>
+                </div>
+
+                <!-- Vernacular Voice Agronomist Button -->
+                <button class="btn-voice-agronomist" id="btn-voice-agronomist" title="Click to speak in English, Telugu (తెలుగు), or Hindi (हिन्दी)">
+                    <i data-lucide="mic"></i> <span>Voice AI Agronomist</span>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="control-group">
+                    <label for="lang-selector" class="control-label"><i data-lucide="languages"></i> Language:</label>
+                    <select id="lang-selector" class="custom-select">
+                        <option value="en">English (EN)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                    </select>
+                </div>
+
+                <!-- Live System Badge -->
+                <div class="system-status-pill" id="system-status-pill">
+                    <span class="status-dot"></span>
+                    <span id="gpu-status-text">PyTorch CUDA • Gemini 3.6 Active</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- LIVE APMC MANDI & SATELLITE MARQUEE TICKER TAPE -->
+        <div class="marquee-ticker-strip">
+            <span class="marquee-label"><i data-lucide="trending-up" style="width:14px;height:14px;"></i> LIVE MANDI TICKER</span>
+            <div class="marquee-track" id="live-marquee-track">
+                <span class="marquee-item">🌾 Guntur Cotton: <strong>₹7,650/Q</strong> <span class="delta-up">(+2.4% vs MSP)</span></span>
+                <span class="marquee-item">🌶️ Guntur Teja Chilli: <strong>₹16,800/Q</strong> <span class="delta-up">(+4.1%)</span></span>
+                <span class="marquee-item">🌾 Warangal Cotton: <strong>₹7,520/Q</strong> <span class="delta-up">(+1.8% vs MSP)</span></span>
+                <span class="marquee-item">🌾 Khanna PR-126 Paddy: <strong>₹2,320/Q</strong> <span class="delta-up">(MSP Guarded)</span></span>
+                <span class="marquee-item">🛰️ Next Sentinel-2B Pass: <strong>In 18h 22m (10m MSI)</strong></span>
+                <span class="marquee-item">🪙 Verified Carbon Value: <strong>₹11,623 ($139.20)</strong></span>
+                <!-- Loop duplicates for seamless continuous scroll -->
+                <span class="marquee-item">🌾 Guntur Cotton: <strong>₹7,650/Q</strong> <span class="delta-up">(+2.4% vs MSP)</span></span>
+                <span class="marquee-item">🌶️ Guntur Teja Chilli: <strong>₹16,800/Q</strong> <span class="delta-up">(+4.1%)</span></span>
+                <span class="marquee-item">🌾 Warangal Cotton: <strong>₹7,520/Q</strong> <span class="delta-up">(+1.8% vs MSP)</span></span>
+                <span class="marquee-item">🌾 Khanna PR-126 Paddy: <strong>₹2,320/Q</strong> <span class="delta-up">(MSP Guarded)</span></span>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LIVE GPS LOCATION ACTIVATION BANNER -->
+        <div class="gps-prompt-banner" id="gps-prompt-banner">
+            <div class="gps-prompt-content">
+                <div class="gps-prompt-icon"><i data-lucide="crosshair"></i></div>
+                <div class="gps-prompt-text">
+                    <h4>📍 Connect Your Exact Field Location (Live GPS)</h4>
+                    <p>Click below to grant browser GPS permission and ingest live Sentinel-2 satellite imagery, weather, and 12-parameter soil health for your exact field coordinates.</p>
+                </div>
+            </div>
+            <div class="gps-prompt-actions">
+                <button class="btn-gps-primary" id="btn-trigger-gps">
+                    <i data-lucide="navigation"></i> <span>Detect My Field via GPS</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LIVE GEOSPATIAL SEARCH BAR & SATELLITE ORBIT TICKER -->
+        <div class="location-search-strip">
+            <div class="search-input-wrap">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="map-search-input" placeholder="Search any village, mandal, district, or city (e.g. Guntur, Warangal, Bhatinda)..." autocomplete="off">
+                <button id="btn-search-location" class="btn-search-apply">Search City</button>
+            </div>
+
+            <!-- Direct Lat / Lon Input Controls -->
+            <div class="manual-coords-wrap">
+                <div class="coord-input-group">
+                    <span class="coord-label">Lat:</span>
+                    <input type="number" id="input-manual-lat" step="0.0001" value="16.5062" class="coord-input">
+                </div>
+                <div class="coord-input-group">
+                    <span class="coord-label">Lon:</span>
+                    <input type="number" id="input-manual-lon" step="0.0001" value="80.6480" class="coord-input">
+                </div>
+                <button id="btn-apply-manual-coords" class="btn-coord-apply"><i data-lucide="check"></i> Apply</button>
+            </div>
+
+            <!-- Live Orbit Pass Pill -->
+            <div class="orbit-pass-ticker" id="orbit-pass-ticker">
+                <i data-lucide="satellite" class="orbit-icon"></i>
+                <div>
+                    <span class="orbit-title">Sentinel-2B Pass:</span>
+                    <strong id="orbit-time-text">In 18h 22m</strong>
+                </div>
+            </div>
+
+            <div class="live-coords-hud">
+                <span class="hud-label">Field:</span>
+                <strong id="active-gps-display">16.5062° N, 80.6480° E</strong>
+                <span class="hud-tag" id="live-ingestion-tag">🟢 Live Streams Active</span>
+            </div>
+        </div>
+
+        <!-- Main Navigation Tabs -->
+        <nav class="sub-nav">
+            <div class="nav-tabs" role="tablist">
+                <button class="nav-tab active" data-tab="tab-advisory" id="tab-btn-advisory" role="tab">
+                    <i data-lucide="sparkles"></i> Field Digital Twin & Advisory
+                </button>
+                <button class="nav-tab" data-tab="tab-bharat" id="tab-btn-bharat" role="tab">
+                    <i data-lucide="badge-check"></i> 🇮🇳 Bharat AgData Hub & Mandis
+                </button>
+                <button class="nav-tab" data-tab="tab-3d" id="tab-btn-3d" role="tab">
+                    <i data-lucide="box"></i> 3D Canopy & Terrain Twin
+                </button>
+                <button class="nav-tab" data-tab="tab-vra" id="tab-btn-vra" role="tab">
+                    <i data-lucide="target"></i> Precision VRA Fertilizer Map
+                </button>
+                <button class="nav-tab" data-tab="tab-soil" id="tab-btn-soil" role="tab">
+                    <i data-lucide="leaf"></i> Soil & Carbon MRV Ledger
+                </button>
+                <button class="nav-tab" data-tab="tab-simulator" id="tab-btn-simulator" role="tab">
+                    <i data-lucide="sliders"></i> "What-If" Climate Simulator
+                </button>
+                <button class="nav-tab" data-tab="tab-disease" id="tab-btn-disease" role="tab">
+                    <i data-lucide="scan"></i> AI Foliar Disease Scanner
+                </button>
+                <button class="nav-tab" data-tab="tab-federated" id="tab-btn-federated" role="tab">
+                    <i data-lucide="network"></i> Federated DPI Network
+                </button>
+                <button class="nav-tab" data-tab="tab-api" id="tab-btn-api" role="tab">
+                    <i data-lucide="code-2"></i> Interoperable DPI APIs
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TAB 1: FIELD DIGITAL TWIN & LOCALIZED ADVISORY -->
+            <section id="tab-advisory" class="tab-panel active" role="tabpanel">
+                <!-- Urgency Action Banner -->
+                <div class="action-alert-card" id="action-alert-card">
+                    <div class="alert-header">
+                        <div class="alert-title-wrap">
+                            <span class="urgency-badge" id="urgency-badge">Immediate Action (18-24h)</span>
+                            <h2 id="advisory-headline" class="alert-headline">Irrigate your field within the next 18–24 hours based on live weather data.</h2>
+                        </div>
+                        <button class="audio-btn" id="voice-speak-btn" title="Listen to advisory voice narration">
+                            <i data-lucide="volume-2"></i> <span>Listen Voice</span>
+                        </button>
+                    </div>
+                    <div class="alert-body" id="advisory-body-text">
+                        Ingesting live meteorological streams and computing Google Earth Engine Sentinel-2 indices...
+                    </div>
+                </div>
+
+                <!-- 4 VITAL DAILY FARMER DECISION PILLARS -->
+                <div class="decision-pillars-grid" id="decision-pillars-grid" style="margin-bottom: 1.85rem;">
+                    <!-- 1. WATER & IRRIGATION DECISION -->
+                    <div class="decision-pillar-card">
+                        <div class="pillar-top">
+                            <span class="pillar-badge badge-water"><i data-lucide="droplet"></i> 1. Water Decision</span>
+                            <span class="pillar-action-tag" id="dec-water-tag">Weather Watch</span>
+                        </div>
+                        <h4 id="dec-water-headline">Hold Irrigation — Convective Rain Forecast</h4>
+                        <div class="pillar-metric-box">
+                            <div>
+                                <span class="p-sub">Rain Probability</span>
+                                <strong id="dec-water-rainprob">76% (Next 48h)</strong>
+                            </div>
+                            <div>
+                                <span class="p-sub">Water Demand</span>
+                                <strong id="dec-water-vol">0 L (Conserved)</strong>
+                            </div>
+                        </div>
+                        <p class="pillar-guidance" id="dec-water-guide">Rain expected in next 24-48h. Keep drainage canals clear to prevent waterlogging.</p>
+                    </div>
+
+                    <!-- 2. NUTRIENT & FERTILIZER PRESCRIPTION -->
+                    <div class="decision-pillar-card">
+                        <div class="pillar-top">
+                            <span class="pillar-badge badge-soil"><i data-lucide="flask-conical"></i> 2. Fertilizer Decision</span>
+                            <span class="pillar-action-tag" id="dec-fert-tag">Save ₹1,420 / Acre</span>
+                        </div>
+                        <h4 id="dec-fert-headline">Precision Variable-Rate Dosage</h4>
+                        <div class="pillar-metric-box">
+                            <div>
+                                <span class="p-sub">Neem Urea Needed</span>
+                                <strong id="dec-fert-urea">1.2 Bags (60 kg)</strong>
+                            </div>
+                            <div>
+                                <span class="p-sub">Biochar / FYM</span>
+                                <strong id="dec-fert-bio">2.4 Bags (120 kg)</strong>
+                            </div>
+                        </div>
+                        <p class="pillar-guidance" id="dec-fert-guide">Apply as per 4-Zone VRA map to cut synthetic nitrogen burns and save money.</p>
+                    </div>
+
+                    <!-- 3. CROP PATHOLOGY & PEST ACTION -->
+                    <div class="decision-pillar-card">
+                        <div class="pillar-top">
+                            <span class="pillar-badge badge-pest"><i data-lucide="shield-alert"></i> 3. Pest & Disease Alert</span>
+                            <span class="pillar-action-tag" id="dec-pest-tag">Moderate Risk</span>
+                        </div>
+                        <h4 id="dec-pest-headline">Bacterial Blight / Sucking Pests</h4>
+                        <div class="pillar-metric-box">
+                            <div>
+                                <span class="p-sub">Target Vector</span>
+                                <strong id="dec-pest-target">Whitefly / Jassids</strong>
+                            </div>
+                            <div>
+                                <span class="p-sub">Backpack Dose</span>
+                                <strong id="dec-pest-dose">Neem Baan @ 2ml/L</strong>
+                            </div>
+                        </div>
+                        <p class="pillar-guidance" id="dec-pest-guide">Install 8 yellow sticky traps per acre; scout lower leaves for early spots.</p>
+                    </div>
+
+                    <!-- 4. MARKET SELLING & APMC ARBITRAGE -->
+                    <div class="decision-pillar-card">
+                        <div class="pillar-top">
+                            <span class="pillar-badge badge-market"><i data-lucide="badge-indian-rupee"></i> 4. Market Selling Strategy</span>
+                            <span class="pillar-action-tag" id="dec-market-tag">+₹529 Above MSP</span>
+                        </div>
+                        <h4 id="dec-market-headline">Guntur APMC Yard (📍 14.2 km)</h4>
+                        <div class="pillar-metric-box">
+                            <div>
+                                <span class="p-sub">Live Modal Rate</span>
+                                <strong id="dec-market-rate">₹7,650 / Q</strong>
+                            </div>
+                            <div>
+                                <span class="p-sub">CACP MSP Benchmark</span>
+                                <strong id="dec-market-msp">₹7,121 / Q</strong>
+                            </div>
+                        </div>
+                        <p class="pillar-guidance" id="dec-market-guide">Current modal rates are trading favorably. Sell via e-NAM direct bidding.</p>
+                    </div>
+                </div>
+
+                <!-- Regional Agricultural Authority Grounding Card -->
+                <div class="regional-grounding-card" id="regional-grounding-card">
+                    <div class="grounding-header">
+                        <div class="grounding-title-group">
+                            <i data-lucide="award" class="grounding-icon"></i>
+                            <div>
+                                <h4 id="grounding-authority-title">ICAR-NBSS&LUP & Regional Agricultural University Grounded</h4>
+                                <span class="grounding-sub" id="grounding-series-name">Krishna-Godavari Deep Black Vertisol Series (Pellusterts)</span>
+                            </div>
+                        </div>
+                        <span class="confidence-pill" id="grounding-conf-pill">Confidence: 98.4%</span>
+                    </div>
+                    <div class="grounding-grid">
+                        <div class="grounding-cell">
+                            <span class="cell-label">Dominant Mineralogy</span>
+                            <strong id="grounding-mineralogy">Montmorillonite / Smectite Clay</strong>
+                        </div>
+                        <div class="grounding-cell">
+                            <span class="cell-label">Cation Exchange (CEC)</span>
+                            <strong id="grounding-cec">45 - 62 cmol(+)/kg</strong>
+                        </div>
+                        <div class="grounding-cell">
+                            <span class="cell-label">Drainage Class</span>
+                            <strong id="grounding-drainage">Moderately Slow Vertic</strong>
+                        </div>
+                        <div class="grounding-cell">
+                            <span class="cell-label">Official KVK Protocol</span>
+                            <strong id="grounding-protocol" class="text-success">Broad-Bed Furrow (BBF) + ZnSO4 25kg/ha</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Leaflet Satellite GIS Map with Polygon Drawing Tool -->
+                <div class="panel-card gis-map-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3><i data-lucide="map"></i> Interactive Real-Time GIS Map & Polygon Boundary Drawer</h3>
+                            <span class="card-tag" id="polygon-acreage-badge">Acreage: 2.40 Acres</span>
+                        </div>
+                        <div class="map-draw-toolbar">
+                            <button class="btn-draw-tool" id="btn-draw-polygon"><i data-lucide="pen-tool"></i> Draw Field Polygon</button>
+                            <button class="btn-draw-tool" id="btn-clear-polygon"><i data-lucide="trash-2"></i> Reset Boundary</button>
+                        </div>
+                    </div>
+                    <div id="gis-leaflet-map" class="gis-map-canvas"></div>
+                    <span class="map-hint" style="margin-top: 0.75rem;"><i data-lucide="info"></i> Click "Draw Field Polygon", click points on the map to outline your field perimeter, then double-click to finish.</span>
+                </div>
+
+                <div class="dashboard-grid" style="margin-top: 1.75rem;">
+                    <!-- Satellite / Drone Field Health Map -->
+                    <div class="panel-card field-map-card">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3><i data-lucide="satellite"></i> Field Spectral Zonation Matrix</h3>
+                                <span class="card-tag" id="satellite-timestamp">Acquired: Real-Time</span>
+                            </div>
+                            
+                            <!-- Platform Switcher: Sentinel-2 vs Micro-UAV Drone -->
+                            <div class="platform-tier-switch">
+                                <button class="btn-platform active" id="btn-platform-satellite" data-platform="satellite">🛰️ Sentinel-2 (10m)</button>
+                                <button class="btn-platform" id="btn-platform-drone" data-platform="drone">🛸 Drone UAV (2cm)</button>
+                            </div>
+                        </div>
+
+                        <!-- Spectral Layer Switcher -->
+                        <div class="spectral-layer-switch" style="margin-bottom: 1rem;">
+                            <button class="btn-spectral active" data-layer="ndvi">NDVI (Canopy)</button>
+                            <button class="btn-spectral" data-layer="cir">False-Color CIR (B8-B4-B3)</button>
+                            <button class="btn-spectral" data-layer="ndwi">NDWI (Gao Moisture)</button>
+                            <button class="btn-spectral" data-layer="tir">Landsat-9 Thermal LST</button>
+                            <button class="btn-spectral" data-layer="evi">EVI (Biomass)</button>
+                            <button class="btn-spectral" data-layer="savi">SAVI (Soil-Adj)</button>
+                            <button class="btn-spectral" data-layer="ndre">NDRE (Chlorophyll)</button>
+                        </div>
+
+                        <!-- 8x8 Spatial Grid Matrix -->
+                        <div class="field-grid-container">
+                            <div class="field-grid" id="satellite-field-grid">
+                                <!-- Dynamically Rendered Cells -->
+                            </div>
+                            <div class="cell-inspector" id="cell-inspector">
+                                <h4>Selected Parcel Telemetry</h4>
+                                <div id="inspector-content">Click any cell above to inspect localized spectral reflectance values.</div>
+                            </div>
+                        </div>
+
+                        <div class="satellite-metrics-row">
+                            <div class="mini-stat">
+                                <span class="stat-label">Mean NDVI</span>
+                                <span class="stat-value" id="mean-ndvi-val">0.61</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-label">Mean NDWI (Moisture)</span>
+                                <span class="stat-value" id="mean-ndwi-val">0.24</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-label">Mean SAVI (L=0.5)</span>
+                                <span class="stat-value" id="mean-savi-val">0.52</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-label">Stress Anomaly Area</span>
+                                <span class="stat-value" id="stress-area-pct">31.5%</span>
+                            </div>
+                        </div>
+
+                        <!-- GOOGLE EARTH ENGINE LEVEL-2A SURFACE REFLECTANCE STRIP -->
+                        <div class="gee-spectral-strip" id="gee-spectral-strip" style="margin-top: 1.25rem;">
+                            <div class="gee-strip-header">
+                                <span class="gee-title"><i data-lucide="satellite"></i> Google Earth Engine (COPERNICUS/S2_SR_HARMONIZED)</span>
+                                <span class="gee-mask-badge">Cloud Score+ QA60 Masked</span>
+                            </div>
+                            <div class="gee-bands-grid">
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B2 (Blue)</span>
+                                    <strong id="gee-b2-val">0.045</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B3 (Green)</span>
+                                    <strong id="gee-b3-val">0.085</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B4 (Red)</span>
+                                    <strong id="gee-b4-val">0.055</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B5 (RedEdge)</span>
+                                    <strong id="gee-b5-val">0.145</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B8 (NIR)</span>
+                                    <strong id="gee-b8-val">0.380</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">B11 (SWIR1)</span>
+                                    <strong id="gee-b11-val">0.165</strong>
+                                </div>
+                                <div class="gee-band-cell">
+                                    <span class="band-tag">Landsat LST</span>
+                                    <strong id="gee-lst-val">31.8°C</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 30-Day Multi-Spectral Timeseries Graph -->
+                        <div class="chart-container-box" style="margin-top: 1.25rem;">
+                            <h4><i data-lucide="trending-up"></i> 30-Day Multi-Spectral Canopy Trajectory</h4>
+                            <div style="height: 180px;">
+                                <canvas id="satellite-trend-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Telemetry & Real-Time Weather Forecast Chart -->
+                    <div class="panel-card climate-telemetry-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="cloud-sun"></i> Live Meteorological Stream (Open-Meteo / IMD)</h3>
+                            <span class="pulse-badge" id="iot-status-badge"><span class="pulse-dot"></span> Live Stream</span>
+                        </div>
+
+                        <!-- Live Weather Metrics Row -->
+                        <div class="iot-probe-grid">
+                            <div class="iot-layer-box">
+                                <span class="layer-depth">Live Temperature</span>
+                                <strong class="layer-moisture" id="live-temp-display">34.5°C</strong>
+                                <span class="layer-note">Ambient Sensor</span>
+                            </div>
+                            <div class="iot-layer-box active-layer">
+                                <span class="layer-depth">Relative Humidity</span>
+                                <strong class="layer-moisture" id="live-humidity-display">62.0%</strong>
+                                <span class="layer-note">Atmospheric VPD</span>
+                            </div>
+                            <div class="iot-layer-box">
+                                <span class="layer-depth">Rain Probability</span>
+                                <strong class="layer-moisture" id="live-rainprob-display">18%</strong>
+                                <span class="layer-note">Forecast 48h</span>
+                            </div>
+                        </div>
+
+                        <div class="hazard-meters-list" style="margin-top: 1rem;">
+                            <div class="hazard-meter-item">
+                                <div class="meter-labels">
+                                    <span><i data-lucide="flame"></i> Heat Stress Index</span>
+                                    <strong id="heat-stress-val">78%</strong>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill heat-fill" id="heat-stress-bar" style="width: 78%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="hazard-meter-item">
+                                <div class="meter-labels">
+                                    <span><i data-lucide="droplet-off"></i> Root-Zone Drought Risk</span>
+                                    <strong id="drought-risk-val">61%</strong>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill drought-fill" id="drought-risk-bar" style="width: 61%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAO-56 Penman-Monteith Hydrology Card -->
+                        <div class="fao-hydrology-card" style="margin-top: 1rem;">
+                            <h4><i data-lucide="droplets"></i> FAO-56 Penman-Monteith Evapotranspiration</h4>
+                            <div class="fao-stats-grid">
+                                <div><span>Reference ET₀:</span> <strong id="fao-et0">5.4 mm/day</strong></div>
+                                <div><span>Crop ETc (Kc=1.15):</span> <strong id="fao-etc">6.2 mm/day</strong></div>
+                                <div><span>Vapor Deficit (VPD):</span> <strong id="fao-vpd">2.1 kPa</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- 7-Day Weather & Precipitation Chart -->
+                        <div class="chart-container-box" style="margin-top: 1.25rem;">
+                            <h4><i data-lucide="cloud-rain"></i> 7-Day Live Temperature & Rainfall Forecast</h4>
+                            <div style="height: 170px;">
+                                <canvas id="weather-forecast-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- CROP PHENOLOGY & GROWING DEGREE DAYS (GDD) TRACKER -->
+                        <div class="phenology-gdd-card" style="margin-top: 1.25rem;">
+                            <div class="phenology-header">
+                                <div>
+                                    <h4><i data-lucide="calendar"></i> Crop Phenology & Thermal Unit (GDD) Accumulator</h4>
+                                    <span class="card-subtitle" id="gdd-subtitle">Growing Degree Days (Tbase=15.5°C) • Stage: Flowering (68%)</span>
+                                </div>
+                                <span class="gdd-days-badge" id="gdd-harvest-days">Harvest in ~40 Days</span>
+                            </div>
+                            <div class="phenology-timeline-bar" id="phenology-timeline-bar" style="margin-top: 0.95rem;">
+                                <div class="pheno-step completed" id="step-veg">
+                                    <span class="step-dot"></span>
+                                    <span class="step-label">🌱 Vegetative</span>
+                                </div>
+                                <div class="pheno-step completed" id="step-sq">
+                                    <span class="step-dot"></span>
+                                    <span class="step-label">🌿 Squaring</span>
+                                </div>
+                                <div class="pheno-step active" id="step-flow">
+                                    <span class="step-dot"></span>
+                                    <span class="step-label">🌸 Flowering</span>
+                                </div>
+                                <div class="pheno-step" id="step-mat">
+                                    <span class="step-dot"></span>
+                                    <span class="step-label">🌾 Maturity</span>
+                                </div>
+                            </div>
+                            <div class="pheno-advisory-pill" id="gdd-advisory-pill" style="margin-top: 0.85rem;">
+                                <strong>Critical Action:</strong> Peak transpirational water demand (5.8 mm/day). Foliar spray of Potassium Nitrate (13-0-45) recommended.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUTONOMOUS UAV PRECISION SPRAY FLIGHT MISSION PLANNER -->
+                <div class="panel-card uav-mission-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="navigation-2"></i> Autonomous UAV Precision Spray Flight Mission Planner</h3>
+                            <span class="card-subtitle">RTK-GPS Centimeter Waypoints • Variable Rate Application (VRA) Drift-Free Serpentine Trajectory</span>
+                        </div>
+                        <div class="uav-action-buttons">
+                            <button class="btn-uav-launch" id="btn-launch-uav"><i data-lucide="play"></i> <span>Launch Flight Mission</span></button>
+                            <button class="btn-uav-export" id="btn-export-uav"><i data-lucide="download"></i> <span>Export KML / GeoJSON</span></button>
+                        </div>
+                    </div>
+
+                    <div class="uav-planner-layout">
+                        <!-- Live Flight Canvas -->
+                        <div class="uav-canvas-container">
+                            <canvas id="uav-flight-canvas" class="uav-canvas" width="600" height="260"></canvas>
+                            <div class="uav-hud-telemetry">
+                                <span>Altitude: <strong>15.0 m</strong></span>
+                                <span>Speed: <strong>4.5 m/s</strong></span>
+                                <span>Swath: <strong>4.0 m</strong></span>
+                                <span>Payload: <strong id="uav-payload-text">175 L/ha</strong></span>
+                                <span>Battery: <strong id="uav-battery-text">100%</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- 100-Band Hyperspectral Spectrogram -->
+                        <div class="hyperspectral-spectrogram-box">
+                            <div class="spectrogram-header">
+                                <h4><i data-lucide="activity"></i> 100-Band Hyperspectral Spectrogram (400nm–2400nm)</h4>
+                                <span class="spectrogram-tag">Chlorophyll-a & SWIR Water Dips</span>
+                            </div>
+                            <div style="height: 200px;">
+                                <canvas id="hyperspectral-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SENTINEL-1 C-BAND SAR RADAR POLARIZATION & DIELECTRIC LAB -->
+                <div class="panel-card sar-radar-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="radar"></i> Sentinel-1 C-Band (5.405 GHz) SAR Microwave Radar Polarization Lab</h3>
+                            <span class="card-subtitle">Copernicus Dual-Pol (VV & VH Backscatter in dB) • 100% Cloud-Free All-Weather Ground Penetration</span>
+                        </div>
+                        <span class="sar-status-pill"><span class="pulse-dot"></span> SAR Radar Active (Skin Depth: 6.4 cm)</span>
+                    </div>
+
+                    <div class="sar-telemetry-grid">
+                        <div class="sar-stat-box">
+                            <span class="sar-lbl">Co-Pol Backscatter (σ₀ VV)</span>
+                            <strong class="sar-val text-success" id="sar-vv-val">-11.45 dB</strong>
+                            <span class="sar-sub">Dielectric Permittivity εᵣ = 14.8</span>
+                        </div>
+                        <div class="sar-stat-box">
+                            <span class="sar-lbl">Cross-Pol Backscatter (σ₀ VH)</span>
+                            <strong class="sar-val text-info" id="sar-vh-val">-18.20 dB</strong>
+                            <span class="sar-sub">Canopy Volume Scattering</span>
+                        </div>
+                        <div class="sar-stat-box">
+                            <span class="sar-lbl">Radar Cross-Ratio (VH/VV)</span>
+                            <strong class="sar-val" id="sar-ratio-val">-6.75 dB</strong>
+                            <span class="sar-sub">Moisture-Invariant Biomass</span>
+                        </div>
+                        <div class="sar-stat-box">
+                            <span class="sar-lbl">Radar Veg Index (RVI)</span>
+                            <strong class="sar-val text-warning" id="sar-rvi-val">0.584</strong>
+                            <span class="sar-sub">Stem Geometrical Structure</span>
+                        </div>
+                    </div>
+
+                    <div class="sar-radar-interpretation" id="sar-interpretation-text" style="margin-top: 1rem;">
+                        <strong>C-Band SAR Radar Insight:</strong> Microwave radar penetrated 6.4 cm beneath crust, measuring root-zone volumetric moisture of 24.0% through heavy cloud cover.
+                    </div>
+                </div>
+
+                <!-- SOLAR-INDUCED CHLOROPHYLL FLUORESCENCE (SIF) & QUANTUM EFFICIENCY LAB -->
+                <div class="panel-card sif-fluorescence-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="sun-medium"></i> Solar-Induced Chlorophyll Fluorescence (SIF) & Photochemical Quantum Yield Lab</h3>
+                            <span class="card-subtitle">Sentinel-5P TROPOMI & OCO-3 (740nm & 760nm Fraunhofer O₂-A/B Bands) • 48-72h Pre-Symptomatic Early Warning</span>
+                        </div>
+                        <span class="sar-status-pill" id="sif-status-badge"><span class="pulse-dot"></span> Photosystem II Active (Fv/Fm: 0.812)</span>
+                    </div>
+
+                    <div class="sif-telemetry-grid">
+                        <div class="sif-stat-box">
+                            <span class="sif-lbl">Far-Red SIF (740nm)</span>
+                            <strong class="sif-val text-success" id="sif-740-val">2.14 mW/m²</strong>
+                            <span class="sif-sub">PS-I/II Photon Emission</span>
+                        </div>
+                        <div class="sif-stat-box">
+                            <span class="sif-lbl">PS-II Quantum Yield (Fv/Fm)</span>
+                            <strong class="sif-val text-info" id="sif-fvfm-val">0.812</strong>
+                            <span class="sif-sub">Optimum: 0.78 - 0.84</span>
+                        </div>
+                        <div class="sif-stat-box">
+                            <span class="sif-lbl">SIF / NDVI Yield Ratio</span>
+                            <strong class="sif-val" id="sif-ratio-val">3.51</strong>
+                            <span class="sif-sub">Photochemical Efficiency</span>
+                        </div>
+                        <div class="sif-stat-box">
+                            <span class="sif-lbl">Non-Photochemical Quenching</span>
+                            <strong class="sif-val text-warning" id="sif-npq-val">0.25 NPQ</strong>
+                            <span class="sif-sub">Stomatal Heat Dissipation</span>
+                        </div>
+                    </div>
+
+                    <div class="sif-pre-warning-box" id="sif-prewarning-text" style="margin-top: 1rem;">
+                        <strong>⚡ Pre-Symptomatic SIF Diagnostic:</strong> Photosystem II reaction centers operating with optimal electron transport. Zero cellular photo-inhibition detected across the canopy.
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: 🇮🇳 BHARAT AGDATA HUB & MANDI INTELLIGENCE -->
+            <section id="tab-bharat" class="tab-panel" role="tabpanel">
+                <!-- 12-Parameter Soil Health Card Rail & Grid -->
+                <div class="rail-container panel-card">
+                    <div class="rail-header">
+                        <div>
+                            <h3><i data-lucide="clipboard-check"></i> Government of India — National Soil Health Card (12-Parameter Matrix)</h3>
+                            <span class="card-subtitle" id="shc-sub-text">Ministry of Agriculture & Farmers Welfare • ICAR Soil Fertility Norms</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <span class="soil-score-badge" id="shc-id-badge">SHC ID: SHC-IN-749281</span>
+                            <div class="rail-nav-buttons">
+                                <button class="btn-rail-nav" id="btn-shc-prev"><i data-lucide="chevron-left"></i></button>
+                                <button class="btn-rail-nav" id="btn-shc-next"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shc-12-grid" id="shc-12-grid">
+                        <!-- Populated dynamically with 12 parameters -->
+                    </div>
+
+                    <div class="shc-recommendation-box" id="shc-recommendation-box" style="margin-top: 1.35rem;">
+                        <strong>ICAR Soil Recommendation:</strong> Apply 25 kg/ha Zinc Sulphate + 10 kg/ha Borax at basal land preparation. Incorporate 5 tonnes/ha Farm Yard Manure (FYM).
+                    </div>
+                </div>
+
+                <div class="dashboard-grid" style="margin-top: 1.75rem;">
+                    <!-- Real-Time APMC Mandi Prices with CACP MSP Benchmark -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i data-lucide="trending-up"></i> Live APMC Mandi Prices & CACP MSP Benchmark</h3>
+                                <span class="card-subtitle">Agmarknet & e-NAM Real-Time Ingestion (Sorted by GPS Distance)</span>
+                            </div>
+                            <span class="card-tag">Live Commodities</span>
+                        </div>
+
+                        <div class="mandi-list" id="mandi-list">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- SPATIAL PRICE ARBITRAGE CALCULATOR -->
+                        <div class="arbitrage-section" style="margin-top: 1.5rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+                            <div class="arbitrage-header">
+                                <h4><i data-lucide="route"></i> APMC Spatial Arbitrage & Net Freight Optimizer</h4>
+                                <span class="arbitrage-pill" id="arbitrage-best-badge">Best Route: Guntur APMC (+₹3,200 Gain)</span>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.35rem;" id="arbitrage-rec-text">
+                                Factoring in road haulage expenses (₹3.5/km/Q) and APMC cess to maximize net farmer realization.
+                            </p>
+                            <div class="arbitrage-table-wrap" style="margin-top: 0.85rem;" id="arbitrage-leaderboard-container">
+                                <!-- Leaderboard populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IMD Agromet GKMS & PM Scheme Subsidies -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i data-lucide="cloud-sun"></i> IMD Gramin Krishi Mausam Sewa (DAMU Bulletin)</h3>
+                                <span class="card-subtitle" id="damu-date-badge">District Agro-Meteorological Unit</span>
+                            </div>
+                            <span class="pulse-badge"><span class="pulse-dot"></span> IMD Active</span>
+                        </div>
+
+                        <div class="damu-bulletin-box" id="damu-bulletin-box">
+                            <h4 id="damu-headline">Active vegetative stage monitoring under elevated daytime temperatures.</h4>
+                            <p id="damu-summary" style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.4rem;">Partly cloudy sky with light scattered convective showers (5-12 mm) likely.</p>
+                        </div>
+
+                        <!-- PM Schemes & Direct Subsidy Calculator -->
+                        <div style="margin-top: 1.5rem;">
+                            <h4><i data-lucide="landmark"></i> PM Farmer Welfare & Subsidy Calculator</h4>
+                            <div class="pm-schemes-grid" id="pm-schemes-grid" style="margin-top: 0.75rem;">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: 3D CANOPY & TERRAIN DIGITAL TWIN -->
+            <section id="tab-3d" class="tab-panel" role="tabpanel">
+                <div class="panel-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="box"></i> 3D Geospatial Canopy & Root-Zone Hydrology Visualizer</h3>
+                            <span class="card-subtitle">Real-Time Topographic Elevation Mesh • Particle Solar Flux • Root-Zone Percolation</span>
+                        </div>
+                        <div class="view-controls-3d">
+                            <button class="btn btn-secondary btn-sm active" id="btn-3d-layer-all"><i data-lucide="layers"></i> All Strata</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-3d-layer-canopy"><i data-lucide="leaf"></i> Canopy</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-3d-layer-roots"><i data-lucide="git-branch"></i> Root-Zone</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-3d-rotate"><i data-lucide="rotate-3d"></i> Auto Rotate</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-3d-wireframe"><i data-lucide="grid"></i> Mesh View</button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-3d-wrapper">
+                        <canvas id="canvas-3d-twin" class="canvas-3d"></canvas>
+                        <div class="hud-3d-overlay">
+                            <div class="hud-3d-pill" id="hud-3d-crop">🌾 Active Crop: <strong>Cotton (Stage: Flowering)</strong></div>
+                            <div class="hud-3d-pill" id="hud-3d-chm">🌱 Canopy Height (CHM): <strong>68 cm</strong></div>
+                            <div class="hud-3d-pill" id="hud-3d-solar">☀️ Solar Angle: <strong>54.2° (19.5 MJ/m²)</strong></div>
+                            <div class="hud-3d-pill" id="hud-3d-percolation">💧 FAO-56 Percolation: <strong>1.8 mm/hr</strong></div>
+                            <div class="hud-3d-pill" id="hud-3d-flux">✨ Photosynthetic Flux: <strong>1,420 µmol/m²/s</strong></div>
+                            <div class="hud-3d-pill" id="hud-3d-moisture">🪵 Root-Zone Moisture: <strong>26.0% (Depth: 0–60 cm)</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PRECISION VRA FERTILIZER PRESCRIPTION -->
+            <section id="tab-vra" class="tab-panel" role="tabpanel">
+                <div class="panel-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="target"></i> Precision Variable Rate Application (VRA) Fertilizer Prescription</h3>
+                            <span class="card-subtitle">Multi-Zone Prescription Map optimizing Nitrogen, Biochar & Vermicompost based on spectral deficiency</span>
+                        </div>
+                        <span class="card-tag" id="vra-saved-badge">Fertilizer Saved: ~28.5%</span>
+                    </div>
+
+                    <div class="vra-summary-row">
+                        <div class="mini-stat">
+                            <span class="stat-label">Total Prescribed Urea</span>
+                            <span class="stat-value text-success" id="vra-total-urea">85.4 kg</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="stat-label">Conventional Blanket Dose</span>
+                            <span class="stat-value" id="vra-blanket-urea">120.0 kg</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="stat-label">Chemical Urea Saved</span>
+                            <span class="stat-value text-success" id="vra-saved-urea">34.6 kg (28.8%)</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="stat-label">N2O GHG Abatement</span>
+                            <span class="stat-value text-info" id="vra-ghg-abated">64.0 kg CO2e</span>
+                        </div>
+                    </div>
+
+                    <div class="vra-zones-grid" id="vra-zones-grid" style="margin-top: 1.5rem;">
+                        <!-- Dynamically populated VRA zones -->
+                    </div>
+
+                    <!-- TRACTOR ISOBUS ISO-11783 TASK EXPORTER BAR -->
+                    <div class="isobus-action-strip" style="margin-top: 1.25rem;">
+                        <div class="isobus-info">
+                            <strong><i data-lucide="tractor"></i> On-Board Tractor Terminal Compatibility:</strong>
+                            <span style="font-size: 0.76rem; color: var(--text-secondary); margin-left: 0.4rem;">John Deere GS4/G5 • Trimble TMX-2050 • Topcon X35 • Case IH AFS</span>
+                        </div>
+                        <div class="isobus-buttons">
+                            <button class="btn-isobus-xml" id="btn-export-isobus-xml"><i data-lucide="file-code"></i> <span>Export ISO-11783 Task XML</span></button>
+                            <button class="btn-isobus-geo" id="btn-export-isobus-geo"><i data-lucide="map"></i> <span>Export GeoJSON Shapefile</span></button>
+                        </div>
+                    </div>
+
+                    <!-- HAZEN-WILLIAMS DRIP FERTIGATION HYDRAULIC ENGINE -->
+                    <div class="fertigation-card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <div>
+                                <h4><i data-lucide="gauge"></i> Sub-Surface Drip Fertigation & Hazen-Williams Hydraulic Engine</h4>
+                                <span class="card-subtitle">Friction Head Loss (hf) • Venturi Vacuum Suction (L/hr) • Emission Uniformity (DU ≥ 92%)</span>
+                            </div>
+                            <span class="sar-status-pill" id="fertigation-eu-badge">Uniformity DU: 94.2% (Class A)</span>
+                        </div>
+
+                        <div class="fertigation-tuner-layout" style="margin-top: 1rem;">
+                            <div class="fertigation-slider-box">
+                                <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+                                    <span>Operating Pump Pressure:</span>
+                                    <strong id="fert-pressure-val">1.50 bar (15.3 m Head)</strong>
+                                </div>
+                                <input type="range" id="fert-pressure-slider" min="1.0" max="2.5" step="0.1" value="1.5" class="custom-range" style="margin-top: 0.4rem;">
+                                <div style="font-size: 0.72rem; color: var(--text-muted); display:flex; justify-content:space-between; margin-top:0.2rem;">
+                                    <span>1.0 bar (Low Pressure)</span><span>1.5 bar (Optimal)</span><span>2.5 bar (High Pressure)</span>
+                                </div>
+                            </div>
+
+                            <div class="fert-metrics-grid">
+                                <div class="mini-stat">
+                                    <span class="stat-label">Hazen-Williams Head Loss (hf)</span>
+                                    <strong class="stat-value" id="fert-hf-val">0.34 m</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">Tail-End Lateral Pressure</span>
+                                    <strong class="stat-value text-success" id="fert-tail-val">1.47 bar</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">Venturi Fertilizer Suction</span>
+                                    <strong class="stat-value text-info" id="fert-suction-val">18.1 L/hr</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">Total Fertigation Cycle Time</span>
+                                    <strong class="stat-value text-warning" id="fert-time-val">4.4 Hours</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SOIL & BRICS CARBON MRV LEDGER -->
+            <section id="tab-soil" class="tab-panel" role="tabpanel">
+                <div class="soil-grid">
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="activity"></i> Soil Health Scorecard (ISRIC SoilGrids Live)</h3>
+                            <span class="soil-score-badge" id="soil-health-badge">Score: 64 / 100</span>
+                        </div>
+
+                        <div class="soil-score-hero">
+                            <div class="score-circle">
+                                <span class="score-number" id="soil-score-main">64</span>
+                                <span class="score-denominator">/ 100</span>
+                                <span class="score-label" id="soil-score-tier">Moderate Health</span>
+                            </div>
+                            <div class="soil-attributes-grid">
+                                <div class="attr-box">
+                                    <span class="attr-name">Soil pH (in H2O)</span>
+                                    <strong class="attr-val" id="soil-ph-val">6.4</strong>
+                                    <span class="attr-status text-success">Optimal Range</span>
+                                </div>
+                                <div class="attr-box">
+                                    <span class="attr-name">Organic Carbon</span>
+                                    <strong class="attr-val" id="soil-oc-val">0.52%</strong>
+                                    <span class="attr-status text-warning">Depletion Risk (&lt;0.75%)</span>
+                                </div>
+                                <div class="attr-box">
+                                    <span class="attr-name">Available N</span>
+                                    <strong class="attr-val" id="soil-n-val">135 kg/ha</strong>
+                                    <span class="attr-status text-danger">Deficient (&lt;200)</span>
+                                </div>
+                                <div class="attr-box">
+                                    <span class="attr-name">Available P</span>
+                                    <strong class="attr-val" id="soil-p-val">21 kg/ha</strong>
+                                    <span class="attr-status text-warning">Moderate (20-30)</span>
+                                </div>
+                                <div class="attr-box">
+                                    <span class="attr-name">Available K</span>
+                                    <strong class="attr-val" id="soil-k-val">175 kg/ha</strong>
+                                    <span class="attr-status text-warning">Moderate</span>
+                                </div>
+                                <div class="attr-box">
+                                    <span class="attr-name">Water Capacity (AWC)</span>
+                                    <strong class="attr-val" id="soil-awc-val">34.8 mm</strong>
+                                    <span class="attr-status text-info">Clayey Vertisol</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Soil NPK & Carbon Radar Chart -->
+                        <div class="chart-container-box" style="margin-top: 1.25rem;">
+                            <h4><i data-lucide="pie-chart"></i> Soil Nutrient & Carbon Balance Radar</h4>
+                            <div style="height: 220px;">
+                                <canvas id="soil-radar-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BRICS Carbon MRV Ledger -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i data-lucide="coins"></i> BRICS Verified Soil Carbon MRV Ledger</h3>
+                                <span class="card-subtitle">ISO 14064-2 / Verra VCS Cryptographic Tokenized Offsets</span>
+                            </div>
+                            <span class="carbon-badge" id="mrv-hash-badge">Hash: 0x4f8a...</span>
+                        </div>
+
+                        <div class="carbon-valuation-row">
+                            <div class="carbon-val-box">
+                                <span>Total Sequestered</span>
+                                <strong class="text-success" id="mrv-tons-c">3.48 tCO2e</strong>
+                            </div>
+                            <div class="carbon-val-box">
+                                <span>INR Value (₹)</span>
+                                <strong id="mrv-inr-val">₹11,623</strong>
+                            </div>
+                            <div class="carbon-val-box">
+                                <span>USD Value ($)</span>
+                                <strong id="mrv-usd-val">$139.20</strong>
+                            </div>
+                            <div class="carbon-val-box">
+                                <span>BRL Value (R$)</span>
+                                <strong id="mrv-brl-val">R$779.52</strong>
+                            </div>
+                        </div>
+
+                        <div class="carbon-transactions-list" style="margin-top: 1.25rem;" id="carbon-transactions-list">
+                            <!-- Transactions populated dynamically -->
+                        </div>
+
+                        <!-- ISO-14064 SOVEREIGN CARBON MINTING TERMINAL -->
+                        <div class="carbon-mint-terminal" style="margin-top: 1.5rem;">
+                            <div class="terminal-header">
+                                <h4><i data-lucide="shield-check"></i> Mint ISO-14064-2 Verified BRICS Sovereign Carbon Token</h4>
+                                <span class="terminal-status"><span class="pulse-dot"></span> SHA-256 Cryptographic Engine Ready</span>
+                            </div>
+                            <div class="terminal-body">
+                                <div class="terminal-inputs-grid">
+                                    <div class="t-input-group">
+                                        <label>Verified Acreage (Acres):</label>
+                                        <input type="number" id="mint-acreage-input" value="2.4" step="0.1" class="custom-input">
+                                    </div>
+                                    <div class="t-input-group">
+                                        <label>Target SOC Gain (ΔSOC %):</label>
+                                        <input type="number" id="mint-soc-delta-input" value="0.33" step="0.05" class="custom-input">
+                                    </div>
+                                    <div class="t-input-group">
+                                        <label>Regenerative Practice:</label>
+                                        <select id="mint-practice-select" class="custom-select">
+                                            <option value="Biochar + High-Res VRA Nitrogen Precision">Biochar + 4-Zone VRA Precision</option>
+                                            <option value="Cover Cropping (Sesbania) + Zero Tillage">Cover Cropping + Zero Tillage</option>
+                                            <option value="Subsurface Drip + Microbial Consortia">Subsurface Drip + Microbial Consortia</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn-mint-token" id="btn-mint-carbon-token" style="margin-top: 1rem;">
+                                    <i data-lucide="award"></i> <span>Mint Cryptographic Carbon Certificate</span>
+                                </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HYDRUS-1D 4-LAYER UNSATURATED SOIL MOISTURE PROFILE -->
+                        <div class="panel-card hydrus-profile-card" style="margin-top: 1.5rem;">
+                            <div class="card-header">
+                                <div>
+                                    <h4><i data-lucide="layers"></i> Hydrus-1D Unsaturated 4-Layer Moisture & Solute Stratification</h4>
+                                    <span class="card-subtitle">Van Genuchten-Mualem Numerical Soil Physics (0–100 cm Vadose Zone)</span>
+                                </div>
+                                <span class="sar-status-pill">Total Profile AWC: <strong id="hydrus-awc-text">142.8 mm</strong></span>
+                            </div>
+
+                            <div class="hydrus-layers-stack" id="hydrus-layers-stack" style="margin-top: 1rem;">
+                                <!-- 4 vertical layers populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: "WHAT-IF" CLIMATE SCENARIO SIMULATOR -->
+            <section id="tab-simulator" class="tab-panel" role="tabpanel">
+                <div class="simulator-layout">
+                    <!-- Controls Column -->
+                    <div class="panel-card sim-controls-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="sliders-horizontal"></i> Climate Stress Scenario Parameters</h3>
+                            <button class="btn btn-secondary btn-sm" id="reset-sim-btn">Reset Baseline</button>
+                        </div>
+
+                        <div class="sim-slider-group">
+                            <div class="slider-header">
+                                <label for="sim-temp-slider">Temperature Anomaly (ΔT):</label>
+                                <span class="slider-val" id="sim-temp-display">+2.0 °C</span>
+                            </div>
+                            <input type="range" id="sim-temp-slider" min="-3.0" max="5.0" step="0.5" value="2.0" class="custom-range">
+                            <span class="slider-hints"><span>-3°C (Cooler)</span><span>0°C (Normal)</span><span>+5°C (Severe Heat)</span></span>
+                        </div>
+
+                        <div class="sim-slider-group">
+                            <div class="slider-header">
+                                <label for="sim-rain-slider">Rainfall Anomaly (ΔRain):</label>
+                                <span class="slider-val" id="sim-rain-display">-20 %</span>
+                            </div>
+                            <input type="range" id="sim-rain-slider" min="-60" max="60" step="5" value="-20" class="custom-range">
+                            <span class="slider-hints"><span>-60% (Drought)</span><span>0% (Historical)</span><span>+60% (Monsoon Surge)</span></span>
+                        </div>
+
+                        <div class="sim-slider-group">
+                            <div class="slider-header">
+                                <label for="sim-heatdays-slider">Consecutive Extreme Heat Days (&gt;40°C):</label>
+                                <span class="slider-val" id="sim-heatdays-display">5 Days</span>
+                            </div>
+                            <input type="range" id="sim-heatdays-slider" min="0" max="25" step="1" value="5" class="custom-range">
+                        </div>
+
+                        <div class="sim-slider-group">
+                            <div class="slider-header">
+                                <label for="sim-som-slider">Regenerative Soil Carbon Delta (SOM Δ):</label>
+                                <span class="slider-val" id="sim-som-display">+0.0 % (Unmanaged)</span>
+                            </div>
+                            <input type="range" id="sim-som-slider" min="-0.5" max="1.5" step="0.25" value="0.0" class="custom-range">
+                        </div>
+
+                        <button class="btn btn-primary w-full" id="run-sim-btn">
+                            <i data-lucide="play"></i> Run Climate Resilience Simulation
+                        </button>
+                    </div>
+
+                    <!-- Simulation Results Column -->
+                    <div class="panel-card sim-results-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="line-chart"></i> Simulation Outcome & Impact Analysis</h3>
+                            <span class="vulnerability-badge" id="sim-vuln-badge">Severe Vulnerability</span>
+                        </div>
+
+                        <div class="sim-summary-box" id="sim-summary-text">
+                            Simulating physiological impact on baseline crop...
+                        </div>
+
+                        <div class="sim-metrics-grid">
+                            <div class="sim-metric-card">
+                                <span class="metric-title">Simulated Yield Impact</span>
+                                <strong class="metric-number text-danger" id="sim-yield-delta">-18.4%</strong>
+                                <span class="metric-desc">Baseline vs Shock Scenario</span>
+                            </div>
+                            <div class="sim-metric-card">
+                                <span class="metric-title">Crop Water Deficit</span>
+                                <strong class="metric-number text-warning" id="sim-water-deficit">+82,400 L</strong>
+                                <span class="metric-desc">Additional Evapotranspiration / Acre</span>
+                            </div>
+                            <div class="sim-metric-card">
+                                <span class="metric-title">Climate Stress Index</span>
+                                <strong class="metric-number text-danger" id="sim-stress-index">74.2 / 100</strong>
+                                <span class="metric-desc">Crop Physiological Hazard Tier</span>
+                            </div>
+                        </div>
+
+                        <!-- 5-Year Multi-Year Financial & Carbon ROI Box -->
+                        <div class="roi-projection-box">
+                            <h4><i data-lucide="trending-up"></i> 5-Year Climate Adaptation ROI Forecast</h4>
+                            <div class="roi-stats-row">
+                                <div><span>Unadapted Loss:</span> <strong class="text-danger" id="roi-loss">$114.08/ac</strong></div>
+                                <div><span>Regenerative Gain:</span> <strong class="text-success" id="roi-gain">$663.00</strong></div>
+                                <div><span>Water Conserved:</span> <strong class="text-info" id="roi-water">144.2 m³</strong></div>
+                                <div><span>Carbon Sequestered:</span> <strong class="text-success" id="roi-carbon">17.4 tCO2e</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="alternative-crops-section" style="margin-top: 1.25rem;">
+                            <h4><i data-lucide="shuffle"></i> Ranked Climate-Smart Alternative Crops</h4>
+                            <div class="crops-table-wrapper">
+                                <table class="crops-table" id="alternative-crops-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Crop Variety</th>
+                                            <th>Resilience (10)</th>
+                                            <th>Water Footprint</th>
+                                            <th>Soil Health Boost</th>
+                                            <th>Adaptation Reason</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEEP PYTORCH CUDA ARTIFICIAL NEURAL NETWORK (PINN-ANN) LAB -->
+                <div class="panel-card deep-ann-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="cpu"></i> Deep Physics-Informed Artificial Neural Network (PINN-ANN) Lab</h3>
+                            <span class="card-subtitle">PyTorch CUDA Tensor Engine • Residual Skip-Dense Blocks • Monteith RUE Regularization (FP32)</span>
+                        </div>
+                        <span class="sar-status-pill" id="ann-device-badge"><span class="pulse-dot"></span> NVIDIA CUDA • Latency: 1.4 ms</span>
+                    </div>
+
+                    <div class="ann-dashboard-grid" style="margin-top: 1rem;">
+                        <!-- Multi-Task Neural Predictions -->
+                        <div class="ann-predictions-col">
+                            <h4 style="font-size:0.86rem; font-weight:800; margin-bottom:0.6rem;"><i data-lucide="activity"></i> Multi-Head Tensor Outputs:</h4>
+                            <div class="ann-metrics-grid">
+                                <div class="mini-stat">
+                                    <span class="stat-label">Predicted Yield</span>
+                                    <strong class="stat-value text-success" id="ann-yield-val">24.8 Q/ac</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">SOC Sequestration</span>
+                                    <strong class="stat-value text-info" id="ann-carbon-val">+0.42 t CO2e/yr</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">Nitrogen Efficiency (NUE)</span>
+                                    <strong class="stat-value" id="ann-nue-val">78.4%</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-label">Sub-Cellular Stress</span>
+                                    <strong class="stat-value text-warning" id="ann-stress-val">0.12 (Optimal)</strong>
+                                </div>
+                            </div>
+
+                            <div class="ann-loss-equation-box" style="margin-top: 0.85rem;">
+                                <code>$\mathcal{L}_{Total} = \mathcal{L}_{MSE}(y, \hat{y}) + 0.15 \cdot \mathcal{L}_{Monteith}(Biomass, APAR)$</code>
+                                <div style="font-size: 0.74rem; color: #064e3b; margin-top: 0.3rem;">
+                                    Absorbed PAR: <strong id="ann-apar-val">8.42 MJ/m²</strong> • Physics Biomass Synthesis: <strong id="ann-biomass-val">23.6 g/m²</strong>
+                                </div>
+                            </div>
+
+                            <!-- Live Input Tensor Tuner -->
+                            <div class="ann-tensor-tuner" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                                    <span style="font-size:0.78rem; font-weight:700;">Live Tensor Inputs:</span>
+                                    <button class="btn btn-secondary btn-sm" id="btn-train-epochs"><i data-lucide="zap"></i> Train 5 Epochs</button>
+                                </div>
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; font-size:0.74rem;">
+                                    <div>
+                                        <label>Input NDVI: <strong id="ann-ndvi-val">0.61</strong></label>
+                                        <input type="range" id="ann-ndvi-slider" min="0.1" max="0.95" step="0.05" value="0.61" class="custom-range">
+                                    </div>
+                                    <div>
+                                        <label>Far-Red SIF: <strong id="ann-sif-disp">2.14 mW</strong></label>
+                                        <input type="range" id="ann-sif-slider" min="0.5" max="4.5" step="0.1" value="2.14" class="custom-range">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Neural Architecture Layer Introspector -->
+                        <div class="ann-layers-col">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+                                <h4 style="font-size:0.86rem; font-weight:800;"><i data-lucide="layers"></i> Layer Activations & Latency:</h4>
+                                <button class="btn btn-secondary btn-sm" id="btn-re-infer-ann"><i data-lucide="refresh-cw"></i> Run Forward Pass</button>
+                            </div>
+                            <div class="ann-layers-list" id="ann-layers-list">
+                                <!-- Layer rows populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: AI CROP DISEASE DIAGNOSTICS -->
+            <section id="tab-disease" class="tab-panel" role="tabpanel">
+                <div class="disease-layout">
+                    <div class="panel-card disease-upload-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="camera"></i> Foliar Pathology Scanner</h3>
+                            <span class="card-tag">PyTorch Vision AI (CUDA)</span>
+                        </div>
+
+                        <!-- Dropzone -->
+                        <div class="upload-dropzone" id="leaf-dropzone">
+                            <i data-lucide="upload-cloud" class="drop-icon"></i>
+                            <p class="drop-text">Drag & drop leaf photograph or click to browse</p>
+                            <span class="drop-sub">Supports camera capture & high-res JPG/PNG</span>
+                            <input type="file" id="leaf-file-input" accept="image/*" class="hidden-file-input">
+                        </div>
+
+                        <!-- Camera Action Bar -->
+                        <div class="camera-action-bar">
+                            <button class="btn btn-secondary w-full" id="btn-camera-snap">
+                                <i data-lucide="camera"></i> <span>Open Device Camera to Snap Leaf</span>
+                            </button>
+                        </div>
+
+                        <!-- Grad-CAM Visual Heatmap Canvas Preview -->
+                        <div class="cam-preview-box" id="cam-preview-box" style="display: none; margin-top: 1rem;">
+                            <h4><i data-lucide="eye"></i> Grad-CAM Foliar Lesion Localization</h4>
+                            <canvas id="lesion-cam-canvas" class="lesion-canvas"></canvas>
+                        </div>
+
+                        <!-- Preset sample triggers -->
+                        <div class="preset-samples" style="margin-top: 1rem;">
+                            <span class="preset-label">Or test with verified Gemini 3.6 pathology samples:</span>
+                            <div class="preset-buttons">
+                                <button class="btn-sample active" data-sample="cotton_bacterial_blight"><i data-lucide="leaf"></i> Cotton Blight</button>
+                                <button class="btn-sample" data-sample="chilli_anthracnose"><i data-lucide="flame"></i> Chilli Anthracnose</button>
+                                <button class="btn-sample" data-sample="rice_blast"><i data-lucide="sprout"></i> Rice Blast</button>
+                                <button class="btn-sample" data-sample="maize_fall_armyworm"><i data-lucide="bug"></i> Maize Armyworm</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Result -->
+                    <div class="panel-card disease-result-card" id="disease-result-container">
+                        <div class="card-header">
+                            <div>
+                                <h3><i data-lucide="file-check"></i> Gemini 3.6 Diagnostic Assessment</h3>
+                                <span class="card-subtitle" id="disease-scientific-title">Xanthomonas citri pv. malvacearum</span>
+                            </div>
+                            <span class="confidence-badge" id="disease-conf-badge">97.2% Confidence</span>
+                        </div>
+
+                        <div class="diagnosis-hero">
+                            <div class="diagnosis-title-wrap">
+                                <h4 id="disease-name-title">Bacterial Blight / Angular Leaf Spot</h4>
+                                <div class="diagnosis-tags">
+                                    <span class="diag-tag pathogen" id="pathogen-type-tag">Pathogen: Bacterial</span>
+                                    <span class="diag-tag severity" id="severity-level-tag">Severity: 74.2% (Moderate-Severe)</span>
+                                    <span class="diag-tag device" id="inference-device-tag">Gemini 3.6 • CUDA GPU</span>
+                                </div>
+                            </div>
+                            <p class="diagnosis-desc" id="disease-desc-text">
+                                Water-soaked angular lesions bounded by leaf veinlets, progressing to dark brown necrotic patches.
+                            </p>
+                        </div>
+
+                        <!-- Precision Tank-Mix Prescription Card -->
+                        <div class="tankmix-recipe-box" id="tankmix-recipe-box" style="margin-top: 1.25rem;">
+                            <div class="recipe-header">
+                                <h5><i data-lucide="flask-conical"></i> Precision Agronomic Tank-Mix Recipe (Per Acre)</h5>
+                                <span class="recipe-cost-badge" id="recipe-cost-badge">Est. Cost: ₹480 / Acre</span>
+                            </div>
+                            <div class="recipe-body">
+                                <div class="recipe-item">
+                                    <strong class="text-success">🧪 Chemical Tank-Mix:</strong>
+                                    <span id="recipe-chemical-text">Copper Oxychloride 50% WP (500g) + Streptocycline (6g) in 200L Water/Acre</span>
+                                </div>
+                                <div class="recipe-item" style="margin-top: 0.4rem;">
+                                    <strong class="text-info">🌱 Organic / Bio-Control Alternative:</strong>
+                                    <span id="recipe-organic-text">Pseudomonas fluorescens (1kg/acre) + 5% Neem Seed Kernel Extract (NSKE)</span>
+                                </div>
+                                <div class="recipe-item" style="margin-top: 0.4rem;">
+                                    <strong class="text-warning">⏰ Spray Schedule & Technique:</strong>
+                                    <span id="recipe-schedule-text">Spray early morning (06:00-08:30) with hollow-cone nozzle; repeat after 10 days if humid.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="treatment-protocols" style="margin-top: 1.25rem;">
+                            <div class="protocol-card cultural">
+                                <h5><i data-lucide="wrench"></i> Cultural Field Practices</h5>
+                                <ul id="cultural-list">
+                                    <!-- Items -->
+                                </ul>
+                            </div>
+                            <div class="protocol-card biological">
+                                <h5><i data-lucide="sprout"></i> Biological & Organic Interventions</h5>
+                                <ul id="biological-list">
+                                    <!-- Items -->
+                                </ul>
+                            </div>
+                            <div class="protocol-card chemical">
+                                <h5><i data-lucide="flask-conical"></i> Safe Approved Chemistry</h5>
+                                <ul id="chemical-list">
+                                    <!-- Items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRECISION MULTI-PESTICIDE WALES TANK-MIX COMPATIBILITY LAB -->
+                <div class="panel-card tankmix-lab-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="flask-round"></i> Precision Agrochemical WALES Tank-Mix Compatibility & Antagonism Engine</h3>
+                            <span class="card-subtitle">Simulates Jar-Test Flocculation • pH Lockout • Phytotoxicity Warnings • WALES Mixing Order</span>
+                        </div>
+                        <span class="sar-status-pill" id="tankmix-status-badge"><span class="pulse-dot"></span> 100% Homogeneous Solution</span>
+                    </div>
+
+                    <div class="tankmix-lab-grid" style="margin-top: 1rem;">
+                        <!-- Chemical Selector -->
+                        <div class="tankmix-selector-box">
+                            <label style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.5rem; display: block;">Select Agrochemicals to Mix in Spray Tank:</label>
+                            <div class="tankmix-checkboxes" id="tankmix-checkboxes">
+                                <label class="chem-check"><input type="checkbox" value="copper_oxychloride" checked> Copper Oxychloride 50% WP (Fungicide)</label>
+                                <label class="chem-check"><input type="checkbox" value="streptocycline" checked> Streptocycline (Bactericide)</label>
+                                <label class="chem-check"><input type="checkbox" value="chlorpyrifos"> Chlorpyrifos 50% EC (Insecticide)</label>
+                                <label class="chem-check"><input type="checkbox" value="emamectin_benzoate"> Emamectin Benzoate 5% SG (Larvicide)</label>
+                                <label class="chem-check"><input type="checkbox" value="mancozeb"> Mancozeb 75% WP (Protectant Fungicide)</label>
+                                <label class="chem-check"><input type="checkbox" value="zinc_edta"> Chelated Zinc Zn-EDTA 12% (Micronutrient)</label>
+                                <label class="chem-check"><input type="checkbox" value="neem_oil"> Cold-Pressed Neem Oil (Azadirachtin 10k ppm)</label>
+                                <label class="chem-check"><input type="checkbox" value="potassium_nitrate"> 13-0-45 Potassium Nitrate (Foliar N-K)</label>
+                            </div>
+                        </div>
+
+                        <!-- Jar Test & WALES Results -->
+                        <div class="tankmix-results-box">
+                            <div class="jar-test-meter-box">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700;">
+                                    <span>Jar-Test Physical Stability:</span>
+                                    <strong id="jar-test-pct">100% (No Precipitation)</strong>
+                                </div>
+                                <div class="progress-bar-bg" style="margin-top: 0.35rem;">
+                                    <div class="progress-bar-fill heat-fill" id="jar-test-bar" style="width: 100%; background: #059669;"></div>
+                                </div>
+                                <span style="font-size: 0.76rem; color: #064e3b; margin-top: 0.3rem; display: block;" id="jar-test-obs">✅ Completely Homogeneous Solution (No nozzle coagulation)</span>
+                            </div>
+
+                            <!-- WALES Sequence Steps -->
+                            <div class="wales-steps-container" style="margin-top: 1rem;">
+                                <h5><i data-lucide="list-ordered"></i> Strict WALES Tank-Mixing Order of Addition:</h5>
+                                <div class="wales-steps-list" id="wales-steps-list" style="margin-top: 0.5rem;">
+                                    <!-- Steps populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THERMAL DEGREE-DAY PEST INSTAR BIOFIX FORECASTER -->
+                <div class="panel-card pest-biofix-card" style="margin-top: 1.75rem;">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="bug"></i> Multi-Genomic Thermal Degree-Day (DD) Pest Instar Forecaster</h3>
+                            <span class="card-subtitle" id="pest-name-subtitle">Pink Bollworm (Pectinophora gossypiella) • Biofix Day #6</span>
+                        </div>
+                        <span class="sar-status-pill" id="pest-urgency-badge">🚨 ACTION REQUIRED (Peak 72h Window)</span>
+                    </div>
+
+                    <div class="pest-biofix-layout" style="margin-top: 1rem;">
+                        <div class="pest-metrics-summary">
+                            <div class="mini-stat">
+                                <span class="stat-label">Accumulated Degree-Days</span>
+                                <strong class="stat-value text-danger" id="pest-dd-val">111.0 DD</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-label">Generation Progress</span>
+                                <strong class="stat-value" id="pest-progress-val">23.1%</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="stat-label">Active Instar Stage</span>
+                                <strong class="stat-value text-warning" id="pest-stage-val">1st-2nd Instar Crawlers</strong>
+                            </div>
+                        </div>
+
+                        <div class="pest-action-box" id="pest-action-text" style="margin-top: 0.85rem;">
+                            <strong>Optimal Intervention Window:</strong> CRITICAL 72h WINDOW: Neem Oil (10,000 ppm) + Emamectin Benzoate 5% SG before larvae bore into green cotton bolls.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 8: FEDERATED DPI NETWORK -->
+            <section id="tab-federated" class="tab-panel" role="tabpanel">
+                <div class="federated-layout">
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i data-lucide="globe"></i> BRICS & Global Sovereign Data Nodes</h3>
+                                <span class="card-subtitle">Zero Raw Data Transfer • Decentralized Model Updates via (ε, δ)-Differential Privacy</span>
+                            </div>
+                            <button class="btn btn-primary" id="trigger-fedavg-btn">
+                                <i data-lucide="refresh-cw"></i> Trigger Federated Aggregation (FedAvg)
+                            </button>
+                        </div>
+
+                        <!-- Nodes Grid -->
+                        <div class="federated-nodes-grid" id="federated-nodes-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Global Aggregated Telemetry -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <h3><i data-lucide="cpu"></i> Global Consensus & Convergence Metrics</h3>
+                            <span class="card-tag" id="fed-round-tag">Round #4</span>
+                        </div>
+
+                        <div class="federated-stats-grid">
+                            <div class="fed-stat-box">
+                                <span class="fed-stat-name">Global Shared Model Accuracy</span>
+                                <strong class="fed-stat-val text-success" id="global-acc-val">89.4%</strong>
+                                <span class="fed-stat-sub">+1.2% in last round</span>
+                            </div>
+                            <div class="fed-stat-box">
+                                <span class="fed-stat-name">Decentralized Sample Pool</span>
+                                <strong class="fed-stat-val" id="total-samples-val">40,000+</strong>
+                                <span class="fed-stat-sub">Sovereign farm records</span>
+                            </div>
+                            <div class="fed-stat-box">
+                                <span class="fed-stat-name">Privacy Budget (ε)</span>
+                                <strong class="fed-stat-val text-info">ε = 1.2</strong>
+                                <span class="fed-stat-sub">Provable Differential Privacy</span>
+                            </div>
+                        </div>
+
+                        <div class="convergence-log-card">
+                            <h4>Aggregation Protocol Log</h4>
+                            <pre class="code-log" id="fed-log-box">[PROTOCOL] FedAvg round completed successfully.
+[PRIVACY] (ε=1.2, δ=1e-5) Laplace noise injected to sovereign weight tensors.
+[SECURITY] Raw farmer telemetry preserved strictly within territorial data borders.</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 9: OPEN INTEROPERABILITY DPI APIS -->
+            <section id="tab-api" class="tab-panel" role="tabpanel">
+                <div class="panel-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i data-lucide="terminal"></i> Agri-DPI Open REST Specifications</h3>
+                            <span class="card-subtitle">Standardized JSON endpoints for government, agritech, and research interoperability</span>
+                        </div>
+                        <a href="/docs" target="_blank" class="btn btn-secondary btn-sm"><i data-lucide="external-link"></i> Interactive Swagger Docs</a>
+                    </div>
+
+                    <div class="api-endpoints-table">
+                        <div class="api-endpoint-row">
+                            <span class="method post">POST</span>
+                            <code class="endpoint-uri">/api/v1/realtime/field-intel</code>
+                            <span class="endpoint-desc">Ingest live meteorological and SoilGrids data for any GPS coordinate</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method get">GET</span>
+                            <code class="endpoint-uri">/api/v1/india/mandi-prices</code>
+                            <span class="endpoint-desc">Live Agmarknet / e-NAM APMC Mandi prices with CACP MSP benchmarks</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method get">GET</span>
+                            <code class="endpoint-uri">/api/v1/india/soil-health-card</code>
+                            <span class="endpoint-desc">National Soil Health Card 12-parameter diagnostic scorecard</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method get">GET</span>
+                            <code class="endpoint-uri">/api/v1/satellite/overpass</code>
+                            <span class="endpoint-desc">Predict live Sentinel-2, Landsat-9 & EOS-04 satellite overpass schedules</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method get">GET</span>
+                            <code class="endpoint-uri">/api/v1/precision/vra-prescription</code>
+                            <span class="endpoint-desc">Generate Variable Rate Application (VRA) fertilizer and biochar zone map</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method get">GET</span>
+                            <code class="endpoint-uri">/api/v1/carbon/ledger</code>
+                            <span class="endpoint-desc">BRICS cryptographically verified Soil Carbon Sequestration MRV wallet</span>
+                        </div>
+                        <div class="api-endpoint-row">
+                            <span class="method post">POST</span>
+                            <code class="endpoint-uri">/api/v1/copilot/chat</code>
+                            <span class="endpoint-desc">Autonomous Multi-Agent Agronomic Orchestrator Copilot</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FLOATING GEMINI MULTI-AGENT COPILOT DRAWER -->
+        <div class="copilot-floating-widget" id="copilot-widget">
+            <button class="copilot-toggle-btn" id="copilot-toggle-btn">
+                <i data-lucide="bot"></i> <span>Ask Agronomic Copilot</span>
+            </button>
+
+            <div class="copilot-drawer hidden" id="copilot-drawer">
+                <div class="copilot-header">
+                    <div class="copilot-brand">
+                        <i data-lucide="sparkles" class="text-warning"></i>
+                        <div>
+                            <h4>Agronomic AI Copilot</h4>
+                            <span class="copilot-subtitle">Gemini 3.6 • 3.5 & 3.1 • Flash-Lite Fallback Active</span>
+                        </div>
+                    </div>
+                    <button class="close-copilot-btn" id="close-copilot-btn"><i data-lucide="x"></i></button>
+                </div>
+
+                <!-- Live Multi-Agent Tree-of-Thoughts (ToT) DAG Graph Visualizer -->
+                <div class="tot-dag-container" id="tot-dag-container">
+                    <div class="tot-header">
+                        <span><i data-lucide="git-fork"></i> <strong>Multi-Agent Tree of Thoughts (ToT):</strong></span>
+                        <span class="tot-latency-pill">Latency: &lt;42ms • Cons: 98.4%</span>
+                    </div>
+                    <div class="tot-dag-nodes">
+                        <div class="tot-node root" title="Farmer Context / Query Ingestion">🌱 Root Context</div>
+                        <div class="tot-connector"></div>
+                        <div class="tot-branches-row">
+                            <div class="tot-node agent1" title="Gemini 3.6 Pro: Multispectral SIF, SAR & NDVI">🛰️ Satellite Scout</div>
+                            <div class="tot-node agent2" title="Gemini 3.5 Pro: Hydrus-1D & Soil Microbiology">🧪 Soil Specialist</div>
+                            <div class="tot-node agent3" title="Gemini 3.5 Flash: FAO-56 Penman-Monteith & GKMS">🌦️ Climate Forecaster</div>
+                        </div>
+                        <div class="tot-connector"></div>
+                        <div class="tot-node consensus" title="Gemini 3.6 Consensus Synthesis & Actionable Prescription">🧠 Consensus Synthesis</div>
+                    </div>
+                </div>
+
+                <!-- Live Agent Thought Stream & Tool Invocations Console -->
+                <div class="agent-thoughts-box" id="agent-thoughts-box">
+                    <div class="thoughts-header">
+                        <span class="pulse-dot"></span> <strong>Autonomous Tool Invocations:</strong>
+                    </div>
+                    <div class="thoughts-stream" id="thoughts-stream">
+                        [INIT] Multi-agent orchestrator ready. Awaiting query or GPS input...
+                    </div>
+                </div>
+
+                <div class="copilot-messages" id="copilot-messages">
+                    <div class="msg-bot">
+                        👋 Hello! I am your <strong>AgriVeda AI Copilot</strong>, powered by autonomous multi-agent reasoning and 3 specialized agronomic sub-agents (Satellite Scout, Soil Microbiome, and Hydrology Forecaster). Ask me anything about your field!
+                    </div>
+                </div>
+
+                <!-- Voice Audio Visualizer Waveform -->
+                <div class="voice-waveform-container" id="voice-waveform" style="display: none;">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <span>Narration Active...</span>
+                </div>
+
+                <div class="copilot-quick-prompts">
+                    <button class="quick-chip" data-prompt="What is the live APMC mandi price and CACP MSP for Cotton?">🌾 Mandi & MSP Price?</button>
+                    <button class="quick-chip" data-prompt="Show my 12-parameter Soil Health Card deficiencies">📋 12-Param Soil Health?</button>
+                    <button class="quick-chip" data-prompt="Generate precision VRA fertilizer recommendations for my field">🎯 Precision VRA Map?</button>
+                </div>
+
+                <form class="copilot-input-bar" id="copilot-form">
+                    <input type="text" id="copilot-input" placeholder="Type or speak a farming question..." autocomplete="off">
+                    <button type="button" class="copilot-mic-btn" id="copilot-mic-btn" title="Speak via microphone"><i data-lucide="mic"></i></button>
+                    <button type="submit" class="copilot-send-btn"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE FIELD GUIDE & AGRONOMIC MASTERCLASS MODAL -->
+    <div class="guide-modal-overlay hidden" id="guide-modal-overlay">
+        <div class="guide-modal-container">
+            <div class="guide-modal-header">
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <img src="./assets/rice_logo.svg" alt="AgriNexus (AgriN) Logo" width="34" height="34">
+                    <div>
+                        <h3>AgriNexus (AgriN) — Regenerative Agronomic Field Masterclass & System Guide</h3>
+                        <span style="font-size:0.76rem; color:var(--text-muted);">How to understand, interpret, and action every scientific metric</span>
+                    </div>
+                </div>
+                <button class="close-guide-btn" id="close-guide-btn"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="guide-modal-body">
+                <div class="guide-grid-sections">
+                    <!-- Section 1 -->
+                    <div class="guide-card">
+                        <h4><i data-lucide="satellite"></i> 1. Remote Sensing & Photon Spectroscopy</h4>
+                        <ul>
+                            <li><strong>NDVI (0.0 to 1.0):</strong> Measures canopy greenness. <code>&gt; 0.6</code> = Dense healthy crop, <code>0.3–0.5</code> = Moderate/sparse vegetative growth, <code>&lt; 0.3</code> = Severe bare soil or waterlogged stress.</li>
+                            <li><strong>SAVI:</strong> Soil-Adjusted Vegetation Index eliminating background soil reflections in early crop stages.</li>
+                            <li><strong>SIF & Fv/Fm (Photosystem II):</strong> Solar-Induced Fluorescence. Measures re-emitted far-red photons at 740nm. Normal: <code>0.78–0.84</code>. Detects sub-cellular heat/water stress <strong>48–72 hours before any visible leaf wilting</strong>.</li>
+                            <li><strong>Sentinel-1 C-Band SAR Microwave Radar:</strong> Dual-polarization ($\sigma^0_{VV}, \sigma^0_{VH}$) that penetrates 100% cloud cover to measure root-zone moisture 6.4 cm beneath dry crust.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div class="guide-card">
+                        <h4><i data-lucide="flask-conical"></i> 2. Soil Health & 4-Zone VRA Precision</h4>
+                        <ul>
+                            <li><strong>12-Parameter Soil Health Card (SHC):</strong> ICAR standard testing Macro (N, P, K), Secondary (S), Micro (Zn, Fe, Cu, Mn, B), and Physical (pH, OC, EC).</li>
+                            <li><strong>4-Zone Variable Rate Application (VRA):</strong> Automatically splits field into 4 zones based on biomass vigor. Replaces blanket fertilizer dumping with targeted dosing to <strong>save 28%+ chemical urea and ₹1,420/acre</strong>.</li>
+                            <li><strong>Hydrus-1D 4-Layer Soil Physics:</strong> Models unsaturated water movement and Nitrate ($NO_3^-$) leaching vulnerability across 0–15cm, 15–30cm, 30–60cm, and 60–100cm depths.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 3 -->
+                    <div class="guide-card">
+                        <h4><i data-lucide="shield-check"></i> 3. Crop Pathology & WALES Tank-Mix Lab</h4>
+                        <ul>
+                            <li><strong>Gemini 3.6 Multimodal Foliar Vision:</strong> Identifies fungal, bacterial, and viral leaf diseases with localized bounding boxes and organic/chemical prescriptions.</li>
+                            <li><strong>Strict WALES Tank-Mixing Order:</strong> 
+                                <br>• <strong>W:</strong> Wettable powders & granules first
+                                <br>• <strong>A:</strong> Agitate tank thoroughly
+                                <br>• <strong>L:</strong> Liquid flowables & suspensions
+                                <br>• <strong>E:</strong> Emulsifiable concentrates & oils
+                                <br>• <strong>S:</strong> Surfactants & stickers last.
+                            </li>
+                            <li><strong>Thermal Degree-Day Pest Biofix:</strong> Tracks heat accumulation to target the exact 72-hour vulnerable window before larvae bore inside cotton bolls or maize whorls.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 4 -->
+                    <div class="guide-card">
+                        <h4><i data-lucide="trending-up"></i> 4. Market Arbitrage & Carbon MRV</h4>
+                        <ul>
+                            <li><strong>Mandi Spatial Arbitrage:</strong> Compares nearby APMC yards, deducts diesel road freight (₹3.5/km/Q) and 1% market cess to pinpoint the most profitable delivery route.</li>
+                            <li><strong>ISO-14064 Sovereign Carbon Token:</strong> Cryptographically verifies soil organic carbon (SOC) buildup from biochar and regenerative zero-till for direct farmer monetization.</li>
+                            <li><strong>Tractor ISOBUS XML Exporter:</strong> Downloads plug-and-play task maps directly compatible with John Deere, Trimble, and Topcon cabin consoles.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/app.js?v=20260816_v4"></script>
+</body>
+</html>
