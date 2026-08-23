@@ -2689,6 +2689,10 @@ body {
     z-index: 9999;
 }
 
+.guide-modal-overlay.hidden {
+    display: none !important;
+}
+
 .guide-modal-container {
     background: #ffffff;
     border: 1px solid #059669;

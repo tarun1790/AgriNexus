@@ -8,9 +8,9 @@ def record_walkthrough():
     output_video_path = os.path.join(os.getcwd(), "AgriNexus_Working_Demo_Walkthrough.mp4")
     print("Starting automated video recording of AgriNexus dashboard...")
 
-    # Video Writer Configuration (1920x1080 @ 15fps)
+    # Video Writer Configuration (1920x1080 @ 10fps for smooth presentation pacing)
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-    fps = 15
+    fps = 10
     width, height = 1920, 1080
     out = cv2.VideoWriter(output_video_path, fourcc, fps, (width, height))
 
@@ -34,139 +34,97 @@ def record_walkthrough():
                 frames_captured += 1
                 time.sleep(1.0 / fps)
 
-        print("1. Loading Dashboard at http://localhost:8000...")
-        page.goto("http://localhost:8000", wait_until="networkidle")
+        print("1. Loading AgriNexus Dashboard at http://127.0.0.1:8080...")
+        page.goto("http://127.0.0.1:8080", wait_until="networkidle")
         capture_seconds(3.0)
 
         # Step 1: Open Field Guide Modal
         print("2. Opening Field Guide & Masterclass Modal...")
-        guide_btn = page.query_selector("#btn-guide-modal")
-        if guide_btn:
-            guide_btn.click()
-            capture_seconds(3.5)
-            # Scroll inside modal body
-            page.evaluate("document.querySelector('.guide-modal-body').scrollTop = 300;")
-            capture_seconds(2.5)
-            close_guide = page.query_selector("#close-guide-btn")
-            if close_guide:
-                close_guide.click()
-            capture_seconds(1.5)
+        page.evaluate("document.getElementById('guide-modal-overlay').classList.remove('hidden');")
+        capture_seconds(3.0)
+        page.evaluate("document.querySelector('.guide-modal-body').scrollTop = 350;")
+        capture_seconds(2.0)
+        page.evaluate("document.getElementById('guide-modal-overlay').classList.add('hidden');")
+        capture_seconds(1.5)
 
         # Step 2: Tab 1 - Field Digital Twin & Action Pillars
-        print("3. Inspecting Tab 1: Field Digital Twin & Decision Pillars...")
+        print("3. Inspecting Tab 1: Field Digital Twin & 4 Decision Pillars...")
+        page.evaluate("document.getElementById('tab-btn-advisory')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(3.0)
+        page.evaluate("window.scrollTo(0, 420);")
+        capture_seconds(3.0)
+
+        # Step 3: Tab 2 - Bharat AgData Hub & Mandis
+        print("4. Inspecting Tab 2: Bharat AgData Hub & Mandi Spatial Arbitrage...")
+        page.evaluate("document.getElementById('tab-btn-bharat')?.click();")
         page.evaluate("window.scrollTo(0, 0);")
         capture_seconds(3.0)
         page.evaluate("window.scrollTo(0, 450);")
         capture_seconds(3.0)
 
-        # Step 3: Tab 2 - Remote Sensing & Radar Lab
-        print("4. Inspecting Tab 2: Spaceborne Remote Sensing, SIF & SAR Radar...")
-        tab2 = page.query_selector("button[data-tab='tab-remote-sensing']")
-        if tab2:
-            tab2.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(3.0)
-            # Click on sub-grid cell
-            cells = page.query_selector_all(".grid-cell")
-            if len(cells) > 5:
-                cells[5].click()
-            capture_seconds(2.0)
-            page.evaluate("window.scrollTo(0, 500);")
-            capture_seconds(3.0)
+        # Step 4: Tab 3 - 3D Canopy & Terrain Twin
+        print("5. Inspecting Tab 3: 3D Canopy & Topographic Mesh Twin...")
+        page.evaluate("document.getElementById('tab-btn-3d')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(3.0)
+        page.evaluate("window.scrollTo(0, 450);")
+        capture_seconds(2.5)
 
-        # Step 4: Tab 3 - Soil Health & 4-Zone VRA
-        print("5. Inspecting Tab 3: Soil Health Card, VRA Precision & Hydrus-1D...")
-        tab3 = page.query_selector("button[data-tab='tab-soil']")
-        if tab3:
-            tab3.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(3.0)
-            page.evaluate("window.scrollTo(0, 500);")
-            capture_seconds(3.0)
+        # Step 5: Tab 4 - Precision VRA Fertilizer Map
+        print("6. Inspecting Tab 4: Precision VRA Fertilizer Map & ISOBUS Exporter...")
+        page.evaluate("document.getElementById('tab-btn-vra')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(3.0)
+        page.evaluate("window.scrollTo(0, 500);")
+        capture_seconds(3.0)
 
-        # Step 5: Tab 4 - APMC Mandi Spatial Arbitrage
-        print("6. Inspecting Tab 4: Mandi Spatial Arbitrage & ISOBUS Exporter...")
-        tab4 = page.query_selector("button[data-tab='tab-analytics']")
-        if tab4:
-            tab4.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(3.0)
-            page.evaluate("window.scrollTo(0, 450);")
-            capture_seconds(3.0)
-
-        # Step 6: Tab 5 - Sovereign Carbon MRV & Pest Biofix
-        print("7. Inspecting Tab 5: Carbon MRV Token Minting & Pest Forecaster...")
-        tab5 = page.query_selector("button[data-tab='tab-compliance']")
-        if tab5:
-            tab5.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(3.0)
-            page.evaluate("window.scrollTo(0, 450);")
-            capture_seconds(3.0)
+        # Step 6: Tab 5 - Soil & Carbon MRV Ledger
+        print("7. Inspecting Tab 5: 12-Parameter Soil Health Card & Carbon MRV Ledger...")
+        page.evaluate("document.getElementById('tab-btn-soil')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(3.0)
+        page.evaluate("window.scrollTo(0, 500);")
+        capture_seconds(3.0)
 
         # Step 7: Tab 6 - Climate Simulator & Deep ANN Lab
         print("8. Inspecting Tab 6: Climate Simulator & PyTorch CUDA PINN-ANN Lab...")
-        tab6 = page.query_selector("button[data-tab='tab-simulator']")
-        if tab6:
-            tab6.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(2.5)
-            # Run climate sim
-            run_sim = page.query_selector("#run-sim-btn")
-            if run_sim:
-                run_sim.click()
-            capture_seconds(2.5)
-            # Scroll to Deep ANN Lab
-            page.evaluate("window.scrollTo(0, 700);")
-            capture_seconds(2.0)
-            # Click Train 5 Epochs
-            train_ann = page.query_selector("#btn-train-epochs")
-            if train_ann:
-                train_ann.click()
-            capture_seconds(3.5)
+        page.evaluate("document.getElementById('tab-btn-simulator')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(2.5)
+        page.evaluate("document.getElementById('run-sim-btn')?.click();")
+        capture_seconds(2.5)
+        page.evaluate("window.scrollTo(0, 680);")
+        capture_seconds(2.0)
+        page.evaluate("document.getElementById('btn-train-epochs')?.click();")
+        capture_seconds(3.5)
 
         # Step 8: Tab 7 - AI Foliar Pathology Diagnostics
         print("9. Inspecting Tab 7: Foliar Pathology Vision Scanner...")
-        tab7 = page.query_selector("button[data-tab='tab-disease']")
-        if tab7:
-            tab7.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(2.5)
-            # Click sample button
-            samples = page.query_selector_all(".btn-sample")
-            if len(samples) > 1:
-                samples[1].click() # Chilli Anthracnose
-            capture_seconds(2.5)
-            if len(samples) > 2:
-                samples[2].click() # Rice Blast
-            capture_seconds(2.5)
+        page.evaluate("document.getElementById('tab-btn-disease')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(2.5)
+        page.evaluate("document.querySelectorAll('.btn-sample')[1]?.click();") # Chilli Anthracnose
+        capture_seconds(2.5)
+        page.evaluate("document.querySelectorAll('.btn-sample')[2]?.click();") # Rice Blast
+        capture_seconds(2.5)
 
         # Step 9: Tab 8 - Cross-Border Federated Learning
         print("10. Inspecting Tab 8: Federated Learning Network...")
-        tab8 = page.query_selector("button[data-tab='tab-federated']")
-        if tab8:
-            tab8.click()
-            page.evaluate("window.scrollTo(0, 0);")
-            capture_seconds(2.5)
-            fed_btn = page.query_selector("#btn-trigger-fed-round")
-            if fed_btn:
-                fed_btn.click()
-            capture_seconds(3.0)
+        page.evaluate("document.getElementById('tab-btn-federated')?.click();")
+        page.evaluate("window.scrollTo(0, 0);")
+        capture_seconds(2.5)
+        page.evaluate("document.getElementById('btn-trigger-fed-round')?.click();")
+        capture_seconds(3.0)
 
         # Step 10: Multi-Agent Copilot Drawer & Tree of Thoughts DAG
         print("11. Testing Multi-Agent Copilot Drawer & Tree of Thoughts...")
-        copilot_btn = page.query_selector("#copilot-toggle-btn")
-        if copilot_btn:
-            copilot_btn.click()
-            capture_seconds(2.5)
-            # Click quick prompt chip
-            chips = page.query_selector_all(".quick-chip")
-            if chips:
-                chips[0].click() # Mandi & MSP price prompt
-            capture_seconds(4.5)
-            if len(chips) > 1:
-                chips[1].click() # 12-param Soil Health
-            capture_seconds(4.5)
+        page.evaluate("document.getElementById('copilot-drawer').classList.remove('hidden');")
+        capture_seconds(2.5)
+        page.evaluate("document.querySelectorAll('.quick-chip')[0]?.click();") # Mandi & MSP prompt
+        capture_seconds(4.5)
+        page.evaluate("document.querySelectorAll('.quick-chip')[1]?.click();") # 12-param Soil Health
+        capture_seconds(4.5)
 
         capture_seconds(2.0)
         browser.close()
