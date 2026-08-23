@@ -2154,7 +2154,7 @@ function initCopilot() {
 
         const botDiv = document.createElement('div');
         botDiv.className = 'msg-bot';
-        botDiv.innerHTML = '<span class="pulse-dot"></span> <em>AgriVeda Multi-Agent reasoning over live field ground truth...</em>';
+        botDiv.innerHTML = '<span class="pulse-dot"></span> <em>AgriNexus (AgriN) Multi-Agent reasoning over live field ground truth...</em>';
         messages.appendChild(botDiv);
         messages.scrollTop = messages.scrollHeight;
 
@@ -2211,7 +2211,7 @@ function initCopilot() {
             }
         } catch (e) {
             console.error('Copilot error:', e);
-            botDiv.innerHTML = `🌾 <strong>AgriVeda Copilot Response for ${AppState.currentCrop}:</strong><br><br>📍 <strong>GPS (${AppState.currentLat.toFixed(4)}, ${AppState.currentLon.toFixed(4)})</strong><br>• <strong>Live Weather:</strong> 30.5°C, 62% Humidity<br>• <strong>Canopy Status:</strong> Sentinel-2 NDVI 0.612 (Healthy)<br>• <strong>Nearest Mandi:</strong> Guntur APMC (Modal ₹7,250/Q vs MSP ₹7,121/Q)<br><br>💡 <strong>Advisory:</strong> Soil moisture is in the optimal range. Follow KVK integrated nutrient management recommendations.`;
+            botDiv.innerHTML = `🌾 <strong>AgriNexus (AgriN) Copilot Response for ${AppState.currentCrop}:</strong><br><br>📍 <strong>GPS (${AppState.currentLat.toFixed(4)}, ${AppState.currentLon.toFixed(4)})\n</strong><br>• <strong>Live Weather:</strong> 30.5°C, 62% Humidity<br>• <strong>Canopy Status:</strong> Sentinel-2 NDVI 0.612 (Healthy)<br>• <strong>Nearest Mandi:</strong> Guntur APMC (Modal ₹7,250/Q vs MSP ₹7,121/Q)<br><br>💡 <strong>Advisory:</strong> Soil moisture is in the optimal range. Follow KVK integrated nutrient management recommendations.`;
             messages.scrollTop = messages.scrollHeight;
         }
     }
@@ -2926,7 +2926,7 @@ function initISOBUSExporter() {
                 mime = 'application/xml';
             } else {
                 content = JSON.stringify(data.geojson_task_map, null, 2);
-                filename = 'AgriVeda_VRA_Zones.geojson';
+                filename = 'AgriNexus_VRA_Zones.geojson';
                 mime = 'application/json';
             }
 

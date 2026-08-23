@@ -169,7 +169,7 @@ class DeepNeuralNetworkService:
     def get_model_architecture(self) -> Dict[str, Any]:
         """Returns deep neural architecture details."""
         return {
-            "model_name": "AgriVeda-PINN-ResNet-v3",
+            "model_name": "AgriNexus-PINN-ResNet-v3",
             "device": str(self.device),
             "input_dimension": 16,
             "hidden_dimension": 64,

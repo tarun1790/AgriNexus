@@ -55,9 +55,9 @@ from backend.services.scientific_agronomy_engine import scientific_engine
 from backend.data.demo_samples import DEMO_FARMS
 
 app = FastAPI(
-    title="AgriVeda AI API — Sovereign Digital Public Infrastructure for Climate-Resilient Agriculture",
+    title="AgriNexus (AgriN) API — Regenerative Agricultural Intelligence & Sovereign Digital Public Infrastructure",
     version="3.0.0",
-    description="Live Real-Time Cross-Border Agronomic Intelligence DPI powered by Google AI (Gemini, Vertex AI, Google Earth Engine, BigQuery, Cloud Speech), Live Meteorological Ingestion, VRA Precision Maps, Satellite Overpass Tracker, and Federated Learning."
+    description="Live Real-Time Cross-Border Regenerative Agronomic Intelligence DPI powered by Google AI (Gemini, Vertex AI, Google Earth Engine, BigQuery, Cloud Speech), Live Meteorological Ingestion, VRA Precision Maps, Satellite Overpass Tracker, and Federated Learning."
 )
 
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -90,7 +90,7 @@ def health_check():
     import torch
     return {
         "status": "online",
-        "service": "AgriVeda AI Real-Time Agricultural Intelligence Engine v3.0 (Next-Gen)",
+        "service": "AgriNexus (AgriN) Real-Time Regenerative Agricultural Intelligence Engine v3.0",
         "live_data_ingestion": {
             "meteorological_stream": "Open-Meteo & IMD High-Resolution Real-Time Grids",
             "soilgrids_stream": "ISRIC Global SoilGrids 250m REST API",
