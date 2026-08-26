@@ -206,7 +206,55 @@ async def run_all_tests():
         assert "layers" in arch
         print(f"[PASS] Deep ANN Model Architecture Introspection Passed (Model: {arch['model_name']}, Layers: {len(arch['layers'])})")
 
-    print("\n>>> ALL 23 REAL-TIME FRONTIER DEEP-TECH AGRINEXUS (AGRIN) TEST SUITES PASSED PERFECTLY! <<<")
+        # 24. TensorFlow 2.x Deep Convolutional Vision Inference (GPU/CUDA)
+        tf_res = await client.get("/api/v1/tensorflow/predict", params={"sample_idx": 1})
+        assert tf_res.status_code == 200
+        tf_data = tf_res.json()
+        assert "pathology_result" in tf_data
+        print(f"[PASS] TensorFlow Deep Vision Inference Passed (Model: {tf_data['execution_metadata']['model_name']}, Disease: {tf_data['pathology_result']['disease_name']}, Latency: {tf_data['execution_metadata']['inference_latency_ms']}ms)")
+
+        # 25. TensorFlow Lite Edge Model Export
+        tflite_res = await client.get("/api/v1/tensorflow/export-tflite")
+        assert tflite_res.status_code == 200
+        tflite_data = tflite_res.json()
+        assert tflite_data["export_status"] == "READY_FOR_DEPLOYMENT"
+        print(f"[PASS] TensorFlow Lite Edge Model Export Passed (Size: {tflite_data['model_size_kb']} KB, Format: {tflite_data['model_format']})")
+
+        # 26. MySQL RDBMS Engine & Model Registry Status
+        db_res = await client.get("/api/v1/db/status")
+        assert db_res.status_code == 200
+        db_data = db_res.json()
+        assert db_data["connected"] is True
+        print(f"[PASS] MySQL Database Engine Status Passed (Dialect: {db_data['dialect']}, Models: {len(db_data['models_registered'])})")
+
+        # 27. MySQL Farm Records & 12-Parameter Soil Health Persistence
+        farms_res = await client.get("/api/v1/db/farms")
+        assert farms_res.status_code == 200
+        farms_list = farms_res.json()
+        assert len(farms_list) >= 4
+        print(f"[PASS] MySQL Farm Records Persistence Passed ({len(farms_list)} farms verified, Farm 1: {farms_list[0]['name']})")
+
+        # 28. MySQL ISO-14064 Carbon Token Ledger Query
+        tokens_res = await client.get("/api/v1/db/carbon-tokens", params={"farm_id": "AP-GNT-001"})
+        assert tokens_res.status_code == 200
+        tokens_list = tokens_res.json()
+        assert len(tokens_list) >= 1
+        print(f"[PASS] MySQL Carbon Token Ledger Passed (Token: {tokens_list[0]['token_id']}, Value: ${tokens_list[0]['total_token_value_usd']})")
+
+        # 29. Firebase Realtime Database & Cloud Messaging (FCM) Sync
+        fb_config_res = await client.get("/api/v1/firebase/config")
+        assert fb_config_res.status_code == 200
+        fb_sync_res = await client.post("/api/v1/firebase/sync-telemetry", params={"farm_id": "AP-GNT-001"})
+        assert fb_sync_res.status_code == 200
+        print(f"[PASS] Firebase Realtime Sync Passed (Channel: {fb_sync_res.json()['channel']}, Status: {fb_sync_res.json()['sync_status']})")
+
+        # 30. Node.js High-Throughput Edge IoT Gateway Integration
+        gw_res = await client.get("/api/v1/gateway/status")
+        assert gw_res.status_code == 200
+        gw_data = gw_res.json()
+        print(f"[PASS] Node.js Edge Telemetry Gateway Integration Passed (Protocol: {gw_data['protocol']}, WebSocket: {gw_data['websocket_stream_url']})")
+
+    print("\n>>> ALL 30 REAL-TIME FRONTIER DEEP-TECH AGRINEXUS (AGRIN) TEST SUITES PASSED PERFECTLY! <<<")
 
 if __name__ == "__main__":
     asyncio.run(run_all_tests())
