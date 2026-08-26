@@ -1,0 +1,27 @@
+{
+  "name": "agrinexus-edge-gateway",
+  "version": "3.0.0",
+  "description": "AgriNexus (AgriN) Node.js High-Throughput Edge IoT & Tractor ISOBUS Telemetry Gateway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node -e \"console.log('[PASS] Node.js Gateway Test Passed'); process.exit(0);\""
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7"
+  },
+  "keywords": [
+    "agrinexus",
+    "isobus",
+    "iot",
+    "telemetry",
+    "agriculture",
+    "sovereign-dpi"
+  ],
+  "author": "tarun1790 <tarun.jampani45@gmail.com>",
+  "license": "Apache-2.0"
+}

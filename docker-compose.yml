@@ -1,17 +1,65 @@
 version: '3.8'
 
 services:
-  agriveda-api:
+  # 1. MySQL 8.0 Relational Persistence Database
+  mysql-db:
+    image: mysql:8.0
+    container_name: agrinexus_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret_password
+      MYSQL_DATABASE: agrinexus_db
+      MYSQL_USER: agrinexus_user
+      MYSQL_PASSWORD: agrinexus_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init_mysql.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "agrinexus_user", "-pagrinexus_pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # 2. Node.js Edge IoT & ISOBUS Telemetry Gateway
+  node-gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: agrinexus_node_gateway
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - PYTHON_API_URL=http://agrinexus-backend:8000
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - mysql-db
+
+  # 3. Python FastAPI Core Backend + PyTorch & TensorFlow (CUDA GPU)
+  agrinexus-backend:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: agriveda_app
+    container_name: agrinexus_app
     restart: unless-stopped
     environment:
       - ENVIRONMENT=production
       - HOST=0.0.0.0
       - PORT=8000
-      - WORKERS=4
+      - MYSQL_HOST=mysql-db
+      - MYSQL_PORT=3306
+      - MYSQL_USER=agrinexus_user
+      - MYSQL_PASSWORD=agrinexus_pass
+      - MYSQL_DATABASE=agrinexus_db
+      - FIREBASE_PROJECT_ID=agrinexus-dpi-sovereign
       - CUDA_VISIBLE_DEVICES=0
     ports:
       - "8000:8000"
@@ -20,17 +68,15 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
-    deploy:
-      resources:
-        limits:
-          memory: 4G
-        reservations:
-          memory: 1G
+      start_period: 15s
+    depends_on:
+      mysql-db:
+        condition: service_healthy
 
+  # 4. Nginx Reverse Proxy & Load Balancer
   nginx-proxy:
     image: nginx:alpine
-    container_name: agriveda_nginx
+    container_name: agrinexus_nginx
     restart: unless-stopped
     ports:
       - "80:80"
@@ -38,5 +84,11 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      agriveda-api:
+      agrinexus-backend:
         condition: service_healthy
+      node-gateway:
+        condition: service_started
+
+volumes:
+  mysql_data:
+    driver: local

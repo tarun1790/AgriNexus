@@ -700,6 +700,126 @@ def run_neural_network_prediction(
 def get_neural_network_architecture():
     return ann_service.get_model_architecture()
 
+# ----------------- TENSORFLOW 2.X DEEP LEARNING (GPU/CUDA) -----------------
+from backend.services.tensorflow_model_service import tf_vision_service
+
+@app.get("/api/v1/tensorflow/predict")
+def predict_tensorflow_pathology(sample_idx: int = 0):
+    return tf_vision_service.predict(sample_idx=sample_idx)
+
+@app.get("/api/v1/tensorflow/model-info")
+def get_tensorflow_model_info():
+    return {
+        "model_name": "AgriNexus-TF-Vision-v3",
+        "framework": "TensorFlow 2.x (Keras 3)",
+        "compute_device": tf_vision_service.device,
+        "gpu_accelerated": tf_vision_service.has_gpu,
+        "classes_count": len(tf_vision_service.DISEASE_CLASSES),
+        "classes": tf_vision_service.DISEASE_CLASSES,
+        "edge_export_formats": ["TensorFlow Lite (.tflite)", "ONNX", "TensorRT Engine"]
+    }
+
+@app.get("/api/v1/tensorflow/export-tflite")
+def export_tensorflow_lite_model():
+    return tf_vision_service.export_tflite()
+
+# ----------------- MYSQL RDBMS & PERSISTENCE -----------------
+from backend.database.mysql_db import db_manager
+from backend.models.sql_models import FarmModel, SoilHealthModel, MandiBidModel, CarbonTokenModel, TractorTelemetryModel
+
+@app.get("/api/v1/db/status")
+def get_database_status():
+    return db_manager.get_status()
+
+@app.get("/api/v1/db/farms")
+def list_database_farms():
+    db = db_manager.SessionLocal()
+    try:
+        farms = db.query(FarmModel).all()
+        return [
+            {
+                "id": f.id, "farm_id": f.farm_id, "name": f.name,
+                "farmer_name": f.farmer_name, "crop": f.crop, "area_acres": f.area_acres,
+                "latitude": f.latitude, "longitude": f.longitude, "state": f.state,
+                "soil_type": f.soil_type
+            } for f in farms
+        ]
+    finally:
+        db.close()
+
+@app.post("/api/v1/db/farms")
+def create_database_farm(name: str, crop: str = "Cotton", area_acres: float = 5.0, lat: float = 16.5062, lon: float = 80.6480, state: str = "Andhra Pradesh"):
+    db = db_manager.SessionLocal()
+    try:
+        farm_id = f"FARM-{int(time.time())}"
+        new_farm = FarmModel(farm_id=farm_id, name=name, crop=crop, area_acres=area_acres, latitude=lat, longitude=lon, state=state)
+        db.add(new_farm)
+        db.commit()
+        return {"status": "SUCCESS", "farm_id": farm_id, "name": name}
+    except Exception as e:
+        db.rollback()
+        return {"status": "ERROR", "message": str(e)}
+    finally:
+        db.close()
+
+@app.get("/api/v1/db/soil-records")
+def get_database_soil_records(farm_id: str = "AP-GNT-001"):
+    db = db_manager.SessionLocal()
+    try:
+        records = db.query(SoilHealthModel).filter(SoilHealthModel.farm_id == farm_id).all()
+        return [
+            {
+                "id": r.id, "farm_id": r.farm_id, "ph": r.ph, "ec_ds_m": r.ec_ds_m,
+                "organic_carbon_pct": r.organic_carbon_pct, "available_nitrogen_kg_ha": r.available_nitrogen_kg_ha,
+                "available_phosphorus_kg_ha": r.available_phosphorus_kg_ha, "available_potassium_kg_ha": r.available_potassium_kg_ha,
+                "overall_health_score": r.overall_health_score, "is_regenerative_compliant": r.is_regenerative_compliant
+            } for r in records
+        ]
+    finally:
+        db.close()
+
+@app.get("/api/v1/db/carbon-tokens")
+def get_database_carbon_tokens(farm_id: str = "AP-GNT-001"):
+    db = db_manager.SessionLocal()
+    try:
+        tokens = db.query(CarbonTokenModel).filter(CarbonTokenModel.farm_id == farm_id).all()
+        return [
+            {
+                "token_id": t.token_id, "farm_id": t.farm_id, "iso_standard": t.iso_standard,
+                "co2e_sequestered_tonnes": t.co2e_sequestered_tonnes, "price_per_tonne_usd": t.price_per_tonne_usd,
+                "total_token_value_usd": t.total_token_value_usd, "total_token_value_inr": t.total_token_value_inr,
+                "cryptographic_hash": t.cryptographic_hash
+            } for t in tokens
+        ]
+    finally:
+        db.close()
+
+# ----------------- FIREBASE REALTIME & CLOUD SERVICES -----------------
+from backend.services.firebase_service import firebase_service
+
+@app.get("/api/v1/firebase/config")
+def get_firebase_config():
+    return firebase_service.get_client_config()
+
+@app.post("/api/v1/firebase/sync-telemetry")
+def sync_firebase_telemetry(farm_id: str = "AP-GNT-001", payload: Dict[str, Any] = None):
+    return firebase_service.sync_telemetry(farm_id, payload or {"soil_moisture": 28.5, "ndvi": 0.62})
+
+@app.post("/api/v1/firebase/publish-alert")
+def publish_firebase_alert(farm_id: str = "AP-GNT-001", title: str = "Pest Biofix Alert", body: str = "72h window active for PBW spray"):
+    return firebase_service.publish_advisory_alert(farm_id, title, body)
+
+# ----------------- NODE.JS GATEWAY BRIDGE & TELEMETRY -----------------
+@app.get("/api/v1/gateway/status")
+def get_node_gateway_status():
+    return {
+        "status": "online",
+        "node_gateway_url": "http://127.0.0.1:3000",
+        "websocket_stream_url": "ws://127.0.0.1:3000/ws/isobus",
+        "protocol": "ISO-11783-10 CAN-Bus Real-Time Telemetry",
+        "capabilities": ["High-Frequency Ingestion", "WebSocket Broadcast", "Ring Buffer Storage"]
+    }
+
 # ----------------- FEDERATED LEARNING / DPI NETWORK -----------------
 @app.get("/api/v1/federated/nodes", response_model=List[FederatedNodeStatus])
 def get_federated_nodes():

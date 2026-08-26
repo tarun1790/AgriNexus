@@ -179,25 +179,25 @@ def create_presentation():
     add_header(s4, "Full Technology Stack: From Space Physics to Edge Compute")
 
     s4_cards = [
-        ("⚡ High-Throughput Backend & APIs", [
-            "• Python 3.10+ & FastAPI asynchronous microservice architecture.",
-            "• Pydantic v2 schemas for strict serialization and validation.",
-            "• Uvicorn & Gunicorn multi-worker ASGI engine with zero-downtime clustering."
+        ("🐍 Python & Node.js Dual-Engine Core", [
+            "• Python 3.10+ FastAPI: Asynchronous biophysical physics models, Hydrus-1D & Monteith RUE.",
+            "• Node.js & Express: High-throughput edge IoT ingestion & WebSocket ISOBUS telemetry gateway.",
+            "• Asynchronous event bus connecting edge tractor hardware directly to cloud AI microservices."
         ]),
-        ("🧠 Deep Learning & Multi-Agent AI", [
-            "• PyTorch with NVIDIA CUDA FP32 Tensor Core acceleration.",
-            "• Residual DenseNet (AgriVeda-PINN-ResNet-v3) with LayerNorm & GELU.",
-            "• Gemini 3.6 Multimodal Vision & Autonomous Multi-Agent ToT DAG."
+        ("🧠 TensorFlow (CUDA GPU) & Deep Vision", [
+            "• TensorFlow 2.x / Keras 3: GPU-accelerated convolutional pathology vision (AgriNexus-TF-Vision-v3).",
+            "• TensorFlow Lite (.tflite): Quantized FP16 edge export for DJI spray drones and smart tractors.",
+            "• PyTorch CUDA PINN-ResNet-v3 for hybrid physics-informed harvest yield prediction."
         ]),
-        ("💧 Biophysics & Soil Hydrology", [
-            "• FAO-56 Penman-Monteith reference evapotranspiration (ET0).",
-            "• Hydrus-1D Van Genuchten-Mualem unsaturated 4-layer soil physics.",
-            "• Hazen-Williams fluid dynamics for drip fertigation head loss."
+        ("🗄️ MySQL 8.0 RDBMS & Firebase Cloud Sync", [
+            "• MySQL 8.0 Enterprise Database: Relational persistence for farms, 12-param soil cards & carbon tokens.",
+            "• Firebase Realtime Database: Sub-second live telemetry broadcasting to web and mobile farmer clients.",
+            "• Firebase Cloud Messaging (FCM): Push notification alerts for 72h pest spray windows."
         ]),
-        ("🐳 DevOps, Standards & Deployment", [
-            "• Multi-stage Docker containerization with non-root appuser (UID 10001).",
-            "• Nginx reverse proxy with gzip compression & security headers.",
-            "• ISO-11783-10, ISO-14064-2, ICAR SHC, and OGC GeoJSON compliance."
+        ("🐳 Docker Multi-Container Mesh & Standards", [
+            "• Docker Compose Mesh: 4-service orchestration (Python API, Node.js Gateway, MySQL 8.0, Nginx).",
+            "• Hardened multi-stage builds with unprivileged security policies and healthchecks.",
+            "• Sovereign compliance: ISO-11783-10 (ISOBUS), ISO-14064-2 (Carbon), ICAR SHC & OGC GeoJSON."
         ])
     ]
     for i, (title, content) in enumerate(s4_cards):
